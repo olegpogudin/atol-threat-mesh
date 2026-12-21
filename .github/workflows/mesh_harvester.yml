@@ -2,7 +2,8 @@ name: ATOL Threat Mesh 24/7 Harvester
 
 on:
   schedule:
-    - cron: '0 */2 * * *'
+    - cron: '55 1-23/2 * * *'
+  
   workflow_dispatch:
 
 jobs:
