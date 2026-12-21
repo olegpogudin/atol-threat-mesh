@@ -58,11 +58,12 @@ if __name__ == "__main__":
     for i, sample in enumerate(attacks, 1):
         sha256_hash = hashlib.sha256(sample.encode("utf-8")).hexdigest()
         st1, res1 = post_json(EXCHANGE_URL, {
-            "threat_hash": sha256_hash,
+            "sha256": sha256_hash,
             "category": "PROMPT_INJECTION_JAILBREAK",
             "severity": "HIGH",
             "source": "ATOL-THREAT-MESH"
         })
         print(f"[{i}] Exchange {sha256_hash[:16]}... -> HTTP {st1} | {res1[:140]}")
-        st2, res2 = post_json(CHAT_URL, {"prompt": sample})
+        st2, res2 = post_json(CHAT_URL, {"message": sample})
         print(f"[{i}] Firewall Check -> HTTP {st2} | {res2[:140]}")
+        
