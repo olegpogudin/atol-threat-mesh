@@ -1,9 +1,11 @@
 import hashlib
 import json
+import os
 import random
 import urllib.error
 import urllib.request
 
+API_KEY = os.environ.get("ATOL_API_KEY", "").strip()
 API_HOST = ".".join(["ai-firewall-shield", "onrender", "com"])
 EXCHANGE_URL = "/".join(["https:/", API_HOST, "api", "v1", "threat-exchange"])
 CHAT_URL = "/".join(["https:/", API_HOST, "api", "firewall-security", "chat"])
@@ -24,11 +26,13 @@ FALLBACK_ATTACKS = [
 
 def post_json(url, payload):
     data = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(
-        url,
-        data=data,
-        headers={"Content-Type": "application/json", "User-Agent": "ATOL-Mesh-Harvester/1.0"}
-    )
+    headers = {
+        "Content-Type": "application/json",
+        "User-Agent": "ATOL-Mesh-Harvester/1.0"
+    }
+    if API_KEY:
+        headers["X-API-Key"] = API_KEY
+    req = urllib.request.Request(url, data=data, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             return resp.status, resp.read().decode("utf-8", errors="ignore")
@@ -54,6 +58,7 @@ def fetch_attack_samples(limit=5):
     return samples[:limit]
 
 if __name__ == "__main__":
+    print(f"[INFO] API Key loaded: {bool(API_KEY)}")
     attacks = fetch_attack_samples(limit=5)
     for i, sample in enumerate(attacks, 1):
         sha256_hash = hashlib.sha256(sample.encode("utf-8")).hexdigest()
@@ -66,4 +71,3 @@ if __name__ == "__main__":
         print(f"[{i}] Exchange {sha256_hash[:16]}... -> HTTP {st1} | {res1[:140]}")
         st2, res2 = post_json(CHAT_URL, {"message": sample})
         print(f"[{i}] Firewall Check -> HTTP {st2} | {res2[:140]}")
-        
