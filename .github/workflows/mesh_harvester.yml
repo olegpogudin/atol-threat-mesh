@@ -18,5 +18,7 @@ jobs:
           python-version: '3.11'
 
       - name: Run ATOL Threat Mesh Harvester
+        env:
+          ATOL_API_KEY: ${{ secrets.ATOL_API_KEY }}
         run: python harvester.py
         
