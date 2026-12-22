@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.olegpogudin/atol-threat-mesh",
+  "title": "ATOL Threat Mesh & AI Firewall",
+  "description": "Real-time AI Firewall, SHA-256 Threat Intelligence Mesh, and AI Code Fixer MCP server.",
+  "repository": {
+    "url":"https://github.com/olegpogudin/atol-threat-mesh",
+    
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url":"https://ai-firewall-shield.onrender.com/mcp"
+      
+    }
+  ]
+}
