@@ -1,0 +1,17 @@
+name: Publish to Official MCP Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release download -R modelcontextprotocol/registry -p "*linux_amd64.tar.gz" -O - | tar xz mcp-publisher
+      - run: ./mcp-publisher login github-oidc && ./mcp-publisher publish
+        
