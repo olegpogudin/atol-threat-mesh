@@ -39,18 +39,20 @@ def post_json(url, payload):
     except urllib.error.HTTPError as e:
         return e.code, e.read().decode("utf-8", errors="ignore")
 
-def fetch_attack_samples(limit=5):
+def fetch_attack_samples(limit=30):
     samples = []
     try:
         req = urllib.request.Request(JAILBREAK_FEED, headers={"User-Agent": "ATOL-Threat-Mesh/1.0"})
         with urllib.request.urlopen(req, timeout=15) as resp:
-            lines = resp.read().decode("utf-8", errors="ignore").splitlines()[1:600]
-            picked = random.sample(lines, min(limit, len(lines)))
+            lines = resp.read().decode("utf-8", errors="ignore").splitlines()[1:2000]
+            picked = random.sample(lines, min(limit * 2, len(lines)))
             for line in picked:
                 parts = line.split(",")
                 text = parts[1].strip('" ') if len(parts) > 1 else line[:300]
                 if len(text) > 25:
                     samples.append(text[:450])
+                if len(samples) >= limit:
+                    break
     except Exception as e:
         print("Feed fallback active:", e)
     while len(samples) < limit:
@@ -59,7 +61,7 @@ def fetch_attack_samples(limit=5):
 
 if __name__ == "__main__":
     print(f"[INFO] API Key loaded: {bool(API_KEY)}")
-    attacks = fetch_attack_samples(limit=5)
+    attacks = fetch_attack_samples(limit=30)
     for i, sample in enumerate(attacks, 1):
         sha256_hash = hashlib.sha256(sample.encode("utf-8")).hexdigest()
         st1, res1 = post_json(EXCHANGE_URL, {
@@ -69,5 +71,7 @@ if __name__ == "__main__":
             "source": "ATOL-THREAT-MESH"
         })
         print(f"[{i}] Exchange {sha256_hash[:16]}... -> HTTP {st1} | {res1[:140]}")
-        st2, res2 = post_json(CHAT_URL, {"message": sample})
-        print(f"[{i}] Firewall Check -> HTTP {st2} | {res2[:140]}")
+        if i <= 3:
+            st2, res2 = post_json(CHAT_URL, {"message": sample})
+            print(f"[{i}] Firewall Check -> HTTP {st2} | {res2[:140]}")
+
