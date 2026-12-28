@@ -1,0 +1,66 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ATOL Global Threat Intelligence Mesh API",
+    "version": "1.0.0",
+    "description": "Zero-Retention cross-model AI firewall, prompt-injection defense, and collaborative SHA-256 threat intelligence hub by ECOSYSTEM ATOL.",
+    "contact": {
+      "name": "ECOSYSTEM ATOL Support",
+      "email": "support@atolshield.online"
+    }
+  },
+  "servers": [
+    {
+      "url": "https:{host}",
+      "description": "ATOL SHIELD Production Gateway",
+      "variables": {
+        "host": {
+          "default": "//ai-firewall-shield.onrender.com"
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/api/v1/threat-feed": {
+      "get": {
+        "summary": "Public Threat Feed Sandbox (50 req/hr free, no key required)",
+        "responses": {
+          "200": { "description": "Recent anonymized SHA-256 threat signatures and active attack categories" }
+        }
+      }
+    },
+    "/api/v1/threat-exchange": {
+      "post": {
+        "summary": "Collaborative SHA-256 Threat Signature Exchange",
+        "responses": {
+          "200": { "description": "Signature registered or matched in global mesh" }
+        }
+      }
+    },
+    "/api/firewall-security/chat": {
+      "post": {
+        "summary": "Real-time LLM Prompt Injection & Jailbreak Firewall",
+        "responses": {
+          "200": { "description": "Verdict (SAFE/BLOCKED), risk score, and matched rule" }
+        }
+      }
+    },
+    "/api/scam-guard/check": {
+      "post": {
+        "summary": "Anti-Phishing, Homograph Domain & Fraud Payload Inspector",
+        "responses": {
+          "200": { "description": "Scam risk score (0-100) and threat breakdown" }
+        }
+      }
+    },
+    "/api/firewall-security/summary": {
+      "get": {
+        "summary": "Perimeter Security Telemetry & Blocked Counter",
+        "responses": {
+          "200": { "description": "Active model, perimeter status, and blocked threat count" }
+        }
+      }
+    }
+  }
+}
+

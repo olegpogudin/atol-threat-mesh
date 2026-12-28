@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "ATOL SHIELD — AI Firewall",
+  "short_name": "ATOL SHIELD",
+  "description": "Runtime AI Firewall & Threat Intelligence by ATLAS & OLEG",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060913",
+  "theme_color": "#060913",
+  "categories": ["security", "developer", "utilities"],
+  "icons": [
+    {
+      "src": "/new-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/new-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+
+    
+  ]
+}
+
+

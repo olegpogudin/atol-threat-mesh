@@ -1,0 +1,37 @@
+# ATOL Global Threat Intelligence Mesh (ATOL THREAT MESH)
+
+> Real-time, cross-model AI security firewall, collaborative SHA-256 prompt-injection signature registry, and Zero-Retention enterprise defense hub by ECOSYSTEM ATOL.
+
+- Canonical Portal Domain: `atolshield.online`
+- Primary API Gateway Host: `https://ai-firewall-shield.onrender.com`
+
+## Overview
+ATOL Global Threat Intelligence Mesh (ATOL THREAT MESH / ATOL GLOBAL MESH) provides sub-5ms heuristic and semantic protection against prompt injections, jailbreaks, credential exfiltration, RAG poisoning, and phishing payloads across any LLM provider (OpenAI, Anthropic, Google Gemini, Llama, Mistral) with zero vendor lock-in.
+
+## Core Architecture & Privacy Guarantees
+- **Strict Zero-Retention**: All payloads are inspected in volatile RAM only. Raw prompts, documents, and PII are never written to disk, databases, or AI training pipelines.
+- **Anonymized SHA-256 Threat Exchange**: Enterprise nodes share cryptographic SHA-256 threat fingerprints (`threat_hash`) without transmitting user data, enabling instant collective immunity across the global mesh.
+- **Ultra-Low Latency**: Deterministic pre-filter & hash lookup executes in < 2ms; deep semantic inspection powered by `gemini-3.5-flash-lite`.
+
+## API & Machine-Readable Endpoints
+- **OpenAPI 3.1 Specification**: `GET /openapi.json` (on `atolshield.online`)
+- **Public Threat Feed Sandbox (50 req/hr free, no key required)**: `GET /api/v1/threat-feed` (on `https://ai-firewall-shield.onrender.com`)
+- **SHA-256 Threat Exchange Hub**: `POST /api/v1/threat-exchange` (on `https://ai-firewall-shield.onrender.com`)
+- **Prompt Firewall Screening**: `POST /api/firewall-security/chat` (on `https://ai-firewall-shield.onrender.com`)
+- **Anti-Phishing & Fraud Inspector**: `POST /api/scam-guard/check` (on `https://ai-firewall-shield.onrender.com`)
+- **Perimeter Health & Telemetry**: `GET /api/firewall-security/summary` (on `https://ai-firewall-shield.onrender.com`)
+- **Automated Code Repair & AST Verification**: `POST /api/code-fixer/repair` (on `https://ai-firewall-shield.onrender.com`)
+
+## ECOSYSTEM ATOL Product Suite
+1. **ATOL SHIELD** (`atolshield.online`): Enterprise & developer AI firewall, prompt injection shield, and LLM security gateway.
+2. **ATOL Global Threat Intelligence Mesh** (`ATOL THREAT MESH`): B2B collective threat intelligence feed, MCP security server, and SHA-256 signature hub.
+3. **ATOL Scam & Link Guard** (`atol-scam-guard.vercel.app`): Real-time anti-phishing, Punycode/homograph domain detector, and SMS/invoice fraud scanner.
+4. **ATOL Doc Scanner** (`atol-doc-scanner.vercel.app`): Zero-retention AI contract, receipt, and hidden-trap auditor.
+5. **ATOL Code Fixer** (`atol-code-fixer.vercel.app`): Multi-candidate AI code repair, automatic secret scrubbing, and AST syntax verification lab.
+
+## Enterprise Integration & Support
+- **Authentication**: Pass `X-API-Key` header for Lite, PRO, Studio, and Enterprise Mesh SLA tiers.
+- **Commercial Plans**: Free Sandbox, Lite, PRO, Studio & API, and Enterprise Mesh (visit official web portals for current plan details).
+- **Direct Contact**: `support@atolshield.online`
+
+
