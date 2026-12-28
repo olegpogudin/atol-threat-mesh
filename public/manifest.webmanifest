@@ -1,31 +1,27 @@
 {
   "id": "/",
-  "name": "ATOL SHIELD — AI Firewall",
-  "short_name": "ATOL SHIELD",
-  "description": "Runtime AI Firewall & Threat Intelligence by ATLAS & OLEG",
+  "name": "ATOL THREAT MESH GLOBAL",
+  "short_name": "Threat Mesh",
+  "description": "Global B2B Threat Intelligence Network and 4-in-1 AI Security Suite by ECOSYSTEM ATOL",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#060913",
-  "theme_color": "#060913",
+  "background_color": "#090806",
+  "theme_color": "#090806",
   "categories": ["security", "developer", "utilities"],
   "icons": [
     {
-      "src": "/new-icon-512.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/new-icon-512.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
-
-    
   ]
 }
-
-
