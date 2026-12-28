@@ -32,7 +32,8 @@ export const SplashScreen3D: React.FC<SplashScreen3DProps> = ({
 
   return (
     <div
-        className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090806] text-white transition-opacity duration-500 ${
+        className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#090806] text-white transition-opacity duration-500 ${
+          
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
@@ -110,12 +111,14 @@ export const SplashScreen3D: React.FC<SplashScreen3DProps> = ({
             ECOSYSTEM ATOL
           </text>
         </svg>
-
-        <p className="mt-1 text-[11px] font-semibold tracking-[0.26em] uppercase text-amber-200/90">
+        <p className="mt-1 text-center text-[11px] font-semibold tracking-[0.22em] uppercase text-amber-200/90">
+          
           ATOL THREAT MESH GLOBAL · B2B Intelligence
         </p>
 
         <div className="w-48 h-1 mt-5 overflow-hidden rounded-full bg-stone-800/90">
+          
+          
           <div
             className="h-full bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-500 shadow-[0_0_14px_#fbbf24]"
             style={{ animation: `atolLoadBar ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1) forwards` }}
