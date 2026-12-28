@@ -2077,38 +2077,95 @@ if (revokedMsg) {
   }
 
   return (
-    <AtolHumanGate isTwa={isTwa} productName="ATOL SHIELD">
-      <div className="app-shell" onClickCapture={(e) => { if ((e.target as HTMLElement).closest('button')) playClickSound(); }}>
-        
+      <AtolHumanGate isTwa={isTwa} productName="ATOL THREAT MESH">
+        <div className="app-shell" onClickCapture={(e) => { if ((e.target as HTMLElement).closest('button')) playClickSound(); }}>
 
-      <header className="topbar">
-          <div className="brand" data-testid="text-brand" style={{ width: '100%', display: 'flex' }}>
-            <img
-              src="/new-banner-atol-shield.jpg"
-              alt="ATOL SHIELD — AI Firewall & Prompt Security"
-              style={{
-                width: '100%',
-                height: 'auto',
-                display: 'block',
-                borderRadius: 16,
-                objectFit: 'cover',
-                border: '1px solid rgba(56, 189, 248, 0.35)',
-                boxShadow: '0 10px 30px rgba(2, 6, 23, 0.65), 0 0 22px rgba(45, 212, 191, 0.22)'
-              }}
-            />
-          </div>
+          <header className="topbar">
+            <div className="brand" data-testid="text-brand" style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <img
+                src="/banner-threat-mesh.jpg"
+                alt="ATOL THREAT MESH GLOBAL — B2B Threat Intelligence & 4-in-1 AI Security"
+                style={{
+                  width: '100%',
+                  height: 'auto',
+                  display: 'block',
+                  borderRadius: 16,
+                  border: '1px solid rgba(251, 191, 36, 0.45)',
+                  boxShadow: '0 10px 30px rgba(2, 6, 23, 0.65), 0 0 26px rgba(245, 158, 11, 0.25)'
+                }}
+              />
+              <div
+                aria-label="Live IT & AI Security News Ticker"
+                style={{
+                  width: '100%',
+                  overflow: 'hidden',
+                  borderRadius: 12,
+                  border: '1px solid rgba(251, 191, 36, 0.35)',
+                  background: 'linear-gradient(90deg, rgba(28, 20, 8, 0.94), rgba(15, 23, 42, 0.94), rgba(28, 20, 8, 0.94))',
+                  padding: '8px 0',
+                  display: 'flex',
+                  alignItems: 'center',
+                  boxShadow: '0 4px 18px rgba(0, 0, 0, 0.35)'
+                }}
+              >
+                <span
+                  style={{
+                    flexShrink: 0,
+                    marginLeft: 10,
+                    marginRight: 10,
+                    padding: '2px 8px',
+                    borderRadius: 6,
+                    background: 'rgba(251, 191, 36, 0.18)',
+                    border: '1px solid rgba(251, 191, 36, 0.5)',
+                    color: '#fbbf24',
+                    fontSize: 10,
+                    fontWeight: 900,
+                    letterSpacing: '0.08em',
+                    textTransform: 'uppercase'
+                  }}
+                >
+                  LIVE INTEL
+                </span>
+                <div style={{ overflow: 'hidden', flex: 1, whiteSpace: 'nowrap' }}>
+                  <div className="atol-ticker-track" style={{ display: 'inline-block', whiteSpace: 'nowrap', fontSize: 12, color: '#fef3c7', fontWeight: 500 }}>
+                    <span>
+                      ⚡ AI Prompt Injection attacks surge +340% across enterprise LLM agents — mitigated in &lt;3s by ATOL SHIELD &amp; ATOL THREAT MESH GLOBAL &nbsp;&bull;&nbsp;
+                      🛡️ Real-time SHA-256 Threat Feed surpasses 1,518+ verified attack signatures in Neon PostgreSQL &nbsp;&bull;&nbsp;
+                      🔍 Deepfake phishing &amp; malicious QR links rise in Q4 — pre-screened via ATOL Scam &amp; Link Guard &nbsp;&bull;&nbsp;
+                      📄 Hidden auto-renewal traps in AI-generated SaaS contracts exposed in Zero-Retention RAM by ATOL DOC SCANNER &nbsp;&bull;&nbsp;
+                      💻 Hardcoded API secrets in LLM-assisted commits prevented by ATOL Code Fixer &nbsp;&bull;&nbsp;
+                    </span>
+                    <span>
+                      ⚡ AI Prompt Injection attacks surge +340% across enterprise LLM agents — mitigated in &lt;3s by ATOL SHIELD &amp; ATOL THREAT MESH GLOBAL &nbsp;&bull;&nbsp;
+                      🛡️ Real-time SHA-256 Threat Feed surpasses 1,518+ verified attack signatures in Neon PostgreSQL &nbsp;&bull;&nbsp;
+                      🔍 Deepfake phishing &amp; malicious QR links rise in Q4 — pre-screened via ATOL Scam &amp; Link Guard &nbsp;&bull;&nbsp;
+                      📄 Hidden auto-renewal traps in AI-generated SaaS contracts exposed in Zero-Retention RAM by ATOL DOC SCANNER &nbsp;&bull;&nbsp;
+                      💻 Hardcoded API secrets in LLM-assisted commits prevented by ATOL Code Fixer &nbsp;&bull;&nbsp;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
 
+            <style>{`
+              @keyframes atolTickerScroll {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(-50%); }
+              }
+              .atol-ticker-track {
+                animation: atolTickerScroll 38s linear infinite;
+              }
+              .atol-ticker-track:hover {
+                animation-play-state: paused;
+              }
+              .app-shell, .main-wrap { color: #fef3c7; }
+              .page-title, .page-title span, .stat-value, .panel-title, .side-title, .empty-title, .message.user, .message.assistant, .blocked-title, .step, .incid-table td, .footer-note, .footer-note span {
+                color: #fde68a !important;
+              }
+              .page-desc, .stat-label, .panel-kicker, .empty-copy, .side-foot, .char-count {
+                color: #fef3c7 !important;
+              }
 
-        <style>{`
-          .app-shell, .main-wrap { color: #bae6fd; }
-          .page-title, .page-title span, .stat-value, .panel-title, .side-title,
-          .empty-title, .message.user, .message.assistant, .blocked-title,
-          .step, .incid-table td, .footer-note, .footer-note span {
-            color: #7dd3fc !important;
-          }
-          .page-desc, .stat-label, .panel-kicker, .empty-copy, .side-foot, .char-count {
-            color: #bae6fd !important;
-          }
           .heading-row { width: 100%; }
           .heading-row > div:first-child { width: 100% !important; }
           .eyebrow {
