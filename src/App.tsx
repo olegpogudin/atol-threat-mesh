@@ -125,12 +125,13 @@ function Home() {
   const accessKey = useAccessKey();
   const [draftKey, setDraftKey] = useState('');
   const [activeTab, setActiveTab] = useState<ViewTab>(() => {
-    if (typeof window === 'undefined') return 'chat';
+    if (typeof window === 'undefined') return 'mesh';
     const q = new URLSearchParams(window.location.search);
     if (q.get('fixer') === '1') return 'fixer';
-    if (q.get('mesh') === '1') return 'mesh';
-    return 'chat';
+    if (q.get('chat') === '1') return 'chat';
+    return 'mesh';
   });
+  
   
   
   const [page, setPage] = useState(0);
