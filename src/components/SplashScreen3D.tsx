@@ -123,7 +123,7 @@ export const SplashScreen3D: React.FC<SplashScreen3DProps> = ({
         </div>
       </div>
 
-      </div>
+      
     </div>
   );
 };
