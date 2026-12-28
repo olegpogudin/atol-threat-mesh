@@ -2977,117 +2977,116 @@ if (revokedMsg) {
                 </button>
               </div>
             </section>
-
-            <nav className="tabs" role="tablist">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'chat'}
-                className={`tab ${activeTab === 'chat' ? 'active' : ''}`}
-                onClick={() => setActiveTab('chat')}
-                data-testid="tab-chat"
-                style={{
-                  gridColumn: '1 / -1',
-                  borderRadius: 12,
-                  background: 'linear-gradient(180deg, rgba(12, 74, 110, 0.96) 0%, rgba(8, 47, 73, 0.99) 100%)',
-                  border: '1px solid rgba(56, 189, 248, 0.55)',
-                  boxShadow: activeTab === 'chat'
-                    ? 'inset 0 1px 0 rgba(186, 230, 253, 0.28), 0 4px 0 #082f49, 0 6px 16px rgba(14, 165, 233, 0.32)'
-                    : 'inset 0 1px 0 rgba(186, 230, 253, 0.2), 0 4px 0 #082f49, 0 5px 14px rgba(2, 6, 23, 0.45)',
-                }}
-              >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 800, color: '#e0f2fe' }}><MessageSquareText size={14} />{t.tabChat}</span>
-              </button>
-              <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              <nav className="tabs" role="tablist">
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={activeTab === 'scam'}
-                  className={`tab btn-safe ${activeTab === 'scam' ? 'active' : ''}`}
-                  onClick={() => setActiveTab('scam')}
-                  data-testid="tab-scam"
+                  aria-selected={activeTab === 'mesh'}
+                  className={`tab ${activeTab === 'mesh' ? 'active' : ''}`}
+                  onClick={() => setActiveTab('mesh')}
+                  data-testid="tab-mesh"
                   style={{
+                    gridColumn: '1 / -1',
                     borderRadius: 12,
-                    background: 'linear-gradient(180deg, rgba(6, 95, 70, 0.96) 0%, rgba(2, 44, 34, 0.99) 100%)',
-                    border: '1px solid rgba(52, 211, 153, 0.58)',
-                    color: '#a7f3d0',
-                    boxShadow: activeTab === 'scam'
-                      ? 'inset 0 1px 0 rgba(167, 243, 208, 0.3), 0 4px 0 #022c22, 0 6px 16px rgba(16, 185, 129, 0.34)'
-                      : 'inset 0 1px 0 rgba(167, 243, 208, 0.24), 0 4px 0 #022c22, 0 5px 14px rgba(2, 6, 23, 0.48)',
+                    background: 'linear-gradient(180deg, rgba(120, 53, 15, 0.96) 0%, rgba(69, 26, 3, 0.99) 100%)',
+                    border: '1px solid rgba(251, 191, 36, 0.65)',
+                    boxShadow: activeTab === 'mesh'
+                      ? 'inset 0 1px 0 rgba(254, 240, 138, 0.35), 0 4px 0 #78350f, 0 6px 18px rgba(245, 158, 11, 0.38)'
+                      : 'inset 0 1px 0 rgba(254, 240, 138, 0.2), 0 4px 0 #78350f, 0 5px 14px rgba(2, 6, 23, 0.48)',
                   }}
                 >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, color: '#a7f3d0', fontWeight: 800 }}>
-                    <Shield size={14} color="#34d399" />
-                    <span>Scam &amp; Link Guard</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 900, color: '#fef08a', letterSpacing: '0.03em' }}>
+                    <span>🌐 ATOL Global Threat Mesh (Main Hub)</span>
                   </span>
                 </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === 'scanner'}
-                  className={`tab btn-safe ${activeTab === 'scanner' ? 'active' : ''}`}
-                  onClick={() => setActiveTab('scanner')}
-                  data-testid="tab-doc-scanner"
-                  style={{
-                    borderRadius: 12,
-                    background: 'linear-gradient(180deg, rgba(6, 95, 70, 0.96) 0%, rgba(2, 44, 34, 0.99) 100%)',
-                    border: '1px solid rgba(52, 211, 153, 0.58)',
-                    color: '#a7f3d0',
-                    boxShadow: activeTab === 'scanner'
-                      ? 'inset 0 1px 0 rgba(167, 243, 208, 0.3), 0 4px 0 #022c22, 0 6px 16px rgba(16, 185, 129, 0.34)'
-                      : 'inset 0 1px 0 rgba(167, 243, 208, 0.24), 0 4px 0 #022c22, 0 5px 14px rgba(2, 6, 23, 0.48)',
-                  }}
-                >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, color: '#a7f3d0', fontWeight: 800 }}>
-                    <span>📄 Doc Scanner</span>
-                  </span>
-                </button>
+                <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'chat'}
+                    className={`tab ${activeTab === 'chat' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('chat')}
+                    data-testid="tab-chat"
+                    style={{
+                      borderRadius: 12,
+                      background: 'linear-gradient(180deg, rgba(12, 74, 110, 0.96) 0%, rgba(8, 47, 73, 0.99) 100%)',
+                      border: '1px solid rgba(56, 189, 248, 0.55)',
+                      color: '#e0f2fe',
+                      boxShadow: activeTab === 'chat'
+                        ? 'inset 0 1px 0 rgba(186, 230, 253, 0.3), 0 4px 0 #082f49, 0 6px 16px rgba(14, 165, 233, 0.34)'
+                        : 'inset 0 1px 0 rgba(186, 230, 253, 0.2), 0 4px 0 #082f49, 0 5px 14px rgba(2, 6, 23, 0.48)',
+                    }}
+                  >
+                    <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, color: '#e0f2fe', fontWeight: 800 }}>
+                      <MessageSquareText size={14} color="#38bdf8" /><span>ATOL SHIELD</span>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'scam'}
+                    className={`tab btn-safe ${activeTab === 'scam' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('scam')}
+                    data-testid="tab-scam"
+                    style={{
+                      borderRadius: 12,
+                      background: 'linear-gradient(180deg, rgba(6, 95, 70, 0.96) 0%, rgba(2, 44, 34, 0.99) 100%)',
+                      border: '1px solid rgba(52, 211, 153, 0.58)',
+                      color: '#a7f3d0',
+                      boxShadow: activeTab === 'scam'
+                        ? 'inset 0 1px 0 rgba(167, 243, 208, 0.3), 0 4px 0 #022c22, 0 6px 16px rgba(16, 185, 129, 0.34)'
+                        : 'inset 0 1px 0 rgba(167, 243, 208, 0.24), 0 4px 0 #022c22, 0 5px 14px rgba(2, 6, 23, 0.48)',
+                    }}
+                  >
+                    <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, color: '#a7f3d0', fontWeight: 800 }}>
+                      <Shield size={14} color="#34d399" /><span>Scam &amp; Link Guard</span>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'scanner'}
+                    className={`tab btn-safe ${activeTab === 'scanner' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('scanner')}
+                    data-testid="tab-doc-scanner"
+                    style={{
+                      borderRadius: 12,
+                      background: 'linear-gradient(180deg, rgba(6, 95, 70, 0.96) 0%, rgba(2, 44, 34, 0.99) 100%)',
+                      border: '1px solid rgba(52, 211, 153, 0.58)',
+                      color: '#a7f3d0',
+                      boxShadow: activeTab === 'scanner'
+                        ? 'inset 0 1px 0 rgba(167, 243, 208, 0.3), 0 4px 0 #022c22, 0 6px 16px rgba(16, 185, 129, 0.34)'
+                        : 'inset 0 1px 0 rgba(167, 243, 208, 0.24), 0 4px 0 #022c22, 0 5px 14px rgba(2, 6, 23, 0.48)',
+                    }}
+                  >
+                    <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, color: '#a7f3d0', fontWeight: 800 }}>
+                      <span>📄 Doc Scanner</span>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'fixer'}
+                    className={`tab btn-safe ${activeTab === 'fixer' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('fixer')}
+                    data-testid="tab-code-fixer"
+                    style={{
+                      borderRadius: 12,
+                      background: 'linear-gradient(180deg, rgba(8, 74, 96, 0.96) 0%, rgba(4, 34, 48, 0.99) 100%)',
+                      border: '1px solid rgba(34, 211, 238, 0.58)',
+                      color: '#a5f3fc',
+                      boxShadow: activeTab === 'fixer'
+                        ? 'inset 0 1px 0 rgba(165, 243, 252, 0.3), 0 4px 0 #083344, 0 6px 16px rgba(6, 182, 212, 0.34)'
+                        : 'inset 0 1px 0 rgba(165, 243, 252, 0.24), 0 4px 0 #083344, 0 5px 14px rgba(2, 6, 23, 0.48)',
+                    }}
+                  >
+                    <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, color: '#a5f3fc', fontWeight: 800 }}>
+                      <span>🛠️ Code Fixer</span>
+                    </span>
+                  </button>
+                </div>
+              </nav>
 
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'mesh'}
-                className={`tab btn-safe ${activeTab === 'mesh' ? 'active' : ''}`}
-                onClick={() => setActiveTab('mesh')}
-                data-testid="tab-mesh"
-                style={{
-                  borderRadius: 12,
-                  background: 'linear-gradient(180deg, rgba(8, 74, 96, 0.96) 0%, rgba(4, 34, 48, 0.99) 100%)',
-                  border: '1px solid rgba(34, 211, 238, 0.58)',
-                  color: '#a5f3fc',
-                  boxShadow: activeTab === 'mesh'
-                    ? 'inset 0 1px 0 rgba(165, 243, 252, 0.3), 0 4px 0 #083344, 0 6px 16px rgba(6, 182, 212, 0.34)'
-                    : 'inset 0 1px 0 rgba(165, 243, 252, 0.24), 0 4px 0 #083344, 0 5px 14px rgba(2, 6, 23, 0.48)',
-                }}
-              >
-                <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, color: '#a5f3fc', fontWeight: 800 }}>
-                  <span>🌐 Threat Mesh</span>
-                </span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'fixer'}
-                className={`tab btn-safe ${activeTab === 'fixer' ? 'active' : ''}`}
-                onClick={() => setActiveTab('fixer')}
-                data-testid="tab-fixer"
-                style={{
-                  borderRadius: 12,
-                  background: 'linear-gradient(180deg, rgba(8, 74, 96, 0.96) 0%, rgba(4, 34, 48, 0.99) 100%)',
-                  border: '1px solid rgba(34, 211, 238, 0.58)',
-                  color: '#a5f3fc',
-                  boxShadow: activeTab === 'fixer'
-                    ? 'inset 0 1px 0 rgba(165, 243, 252, 0.3), 0 4px 0 #083344, 0 6px 16px rgba(6, 182, 212, 0.34)'
-                    : 'inset 0 1px 0 rgba(165, 243, 252, 0.24), 0 4px 0 #083344, 0 5px 14px rgba(2, 6, 23, 0.48)',
-                }}
-              >
-                <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, color: '#a5f3fc', fontWeight: 800 }}>
-                  <span>🛠️ Code Fixer</span>
-                </span>
-              </button>
-
-            </div>
-          </nav>
 
 
           {activeTab === 'scam' ? (
