@@ -3746,7 +3746,8 @@ function PlansModal() {
           display: 'flex', alignItems: 'center', justifyContent: 'space-between'
         }}>
           <strong style={{ fontSize: 14, letterSpacing: '0.04em', color: '#fde68a' }}>
-            ATOL <span style={{ color: '#2dd4bf' }}>+</span> PLANS
+            ATOL <span style={{ color: '#fbbf24' }}>THREAT MESH</span> PLANS
+            
           </strong>
           <button
             type="button"
@@ -3961,34 +3962,35 @@ function App() {
               right: 0,
               zIndex: 40,
               background: 'rgba(6, 11, 25, 0.96)',
-              borderTop: '1px solid rgba(45, 212, 191, 0.25)',
+              borderTop: '1px solid rgba(251, 191, 36, 0.28)',
               padding: '8px 14px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: 10,
               fontSize: 12,
-              color: '#94a3b8'
+              color: '#cbd5e1'
             }}
           >
-            <span>Free Tier • Sponsored by ATOL Network</span>
+            <span>Free Tier • ATOL Threat Mesh Network</span>
             <button
               onClick={() => window.dispatchEvent(new Event('open-plans'))}
               style={{
-                background: 'rgba(45, 212, 191, 0.15)',
-                color: '#2dd4bf',
-                border: '1px solid rgba(45, 212, 191, 0.4)',
+                background: 'rgba(16, 185, 129, 0.16)',
+                color: '#34d399',
+                border: '1px solid rgba(16, 185, 129, 0.45)',
                 borderRadius: 6,
-                padding: '4px 10px',
+                padding: '4px 12px',
                 fontSize: 11,
-                fontWeight: 600,
+                fontWeight: 700,
                 cursor: 'pointer',
                 whiteSpace: 'nowrap'
               }}
             >
-              Remove Ads (Pro)
+              Access Key
             </button>
           </div>
+
         )}
         <AtolAdminCommandCenter />
     </TooltipProvider>
