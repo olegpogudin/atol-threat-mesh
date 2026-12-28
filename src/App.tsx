@@ -2809,21 +2809,21 @@ if (revokedMsg) {
 
 
             
-                <div className="eyebrow">{t.eyebrow} <span className="mono">/ 01</span></div>
-            <h1 className="page-title">
-              <span style={{ display: 'block', color: '#86efac', WebkitTextFillColor: '#86efac', textShadow: '0 0 28px rgba(134, 239, 172, 0.35)', letterSpacing: '-0.02em' }}>
-                {t.title1.toUpperCase()}
-              </span>
-              <span style={{ display: 'block', fontSize: '0.82em', fontWeight: 600, color: '#94a3b8', WebkitTextFillColor: '#94a3b8', marginTop: 4 }}>
-                    {t.title2.replace(/\.$/, '')}{' '}
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'inline-block', verticalAlign: '-3px', filter: 'drop-shadow(0 0 6px rgba(45,212,191,0.45))' }}>
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-                
-              </span>
-            </h1>
+                <div className="eyebrow">GLOBAL THREAT INTELLIGENCE MESH <span className="mono">/ 01</span></div>
+              <h1 className="page-title">
+                <span style={{ display: 'block', color: '#fde68a', WebkitTextFillColor: '#fde68a', textShadow: '0 0 28px rgba(251, 191, 36, 0.38)', letterSpacing: '-0.02em' }}>
+                  CONTINUOUS OVERSIGHT
+                </span>
+                <span style={{ display: 'block', fontSize: '0.82em', fontWeight: 600, color: '#fef3c7', WebkitTextFillColor: '#fef3c7', marginTop: 4 }}>
+                  across every AI network — for your peace of mind{' '}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'inline-block', verticalAlign: '-3px', filter: 'drop-shadow(0 0 6px rgba(251,191,36,0.55))' }}>
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                </span>
+              </h1>
 
-            <p className="page-desc">{t.desc}</p>
+              <p className="page-desc">Real-time SHA-256 threat intelligence and continuous pre-screening across all major AI models — protecting your infrastructure, data, and peace of mind.</p>
+
           </div>
         </div>
 
