@@ -32,19 +32,19 @@ export const SplashScreen3D: React.FC<SplashScreen3DProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#040812] text-white transition-opacity duration-500 ${
+        className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090806] text-white transition-opacity duration-500 ${
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
       <style>{`
         @keyframes atolGoldContour {
-          0% { stroke-dashoffset: 560; opacity: 0.35; }
+          0% { stroke-dashoffset: 560; opacity: 0.45; }
           45% { opacity: 1; }
-          100% { stroke-dashoffset: 0; opacity: 0.95; }
+          100% { stroke-dashoffset: 0; opacity: 0.98; }
         }
-        @keyframes atolTurquoiseBreath {
-          0%, 100% { filter: drop-shadow(0 0 14px rgba(94, 234, 212, 0.35)); transform: scale(0.985); }
-          50% { filter: drop-shadow(0 0 26px rgba(251, 191, 36, 0.45)); transform: scale(1.015); }
+        @keyframes atolGoldBreath {
+          0%, 100% { filter: drop-shadow(0 0 16px rgba(251, 191, 36, 0.4)); transform: scale(0.985); }
+          50% { filter: drop-shadow(0 0 30px rgba(245, 158, 11, 0.65)); transform: scale(1.015); }
         }
         @keyframes atolLoadBar {
           0% { width: 0%; }
@@ -53,27 +53,27 @@ export const SplashScreen3D: React.FC<SplashScreen3DProps> = ({
       `}</style>
 
       <div
-        className="absolute w-80 h-44 rounded-full blur-3xl opacity-25 pointer-events-none"
+        className="absolute w-80 h-44 rounded-full blur-3xl opacity-30 pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, #5eead4 0%, #0d9488 50%, transparent 75%)',
+          background: 'radial-gradient(circle, #fbbf24 0%, #b45309 50%, transparent 75%)',
         }}
       />
 
       <div
         className="relative w-full max-w-xl px-4 flex flex-col items-center"
-        style={{ animation: 'atolTurquoiseBreath 2.4s ease-in-out infinite' }}
+        style={{ animation: 'atolGoldBreath 2.4s ease-in-out infinite' }}
       >
         <svg viewBox="0 0 760 130" className="w-full h-auto overflow-visible" role="img" aria-label="ECOSYSTEM ATOL">
           <defs>
-            <linearGradient id="atolTurquoiseFill" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#a5f3fc" />
-              <stop offset="50%" stopColor="#5eead4" />
-              <stop offset="100%" stopColor="#2dd4bf" />
+            <linearGradient id="atolGoldFill" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#fef08a" />
+              <stop offset="50%" stopColor="#fbbf24" />
+              <stop offset="100%" stopColor="#d97706" />
             </linearGradient>
             <linearGradient id="atolGoldRim" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#b45309" />
+              <stop offset="0%" stopColor="#92400e" />
               <stop offset="30%" stopColor="#fbbf24" />
-              <stop offset="50%" stopColor="#fef08a" />
+              <stop offset="50%" stopColor="#fef9c3" />
               <stop offset="70%" stopColor="#f59e0b" />
               <stop offset="100%" stopColor="#fde047" />
             </linearGradient>
@@ -83,7 +83,7 @@ export const SplashScreen3D: React.FC<SplashScreen3DProps> = ({
             x="50%"
             y="64"
             textAnchor="middle"
-            fill="url(#atolTurquoiseFill)"
+            fill="url(#atolGoldFill)"
             fontFamily="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
             fontSize="54"
             fontWeight="900"
@@ -98,7 +98,7 @@ export const SplashScreen3D: React.FC<SplashScreen3DProps> = ({
             textAnchor="middle"
             fill="none"
             stroke="url(#atolGoldRim)"
-            strokeWidth="2.1"
+            strokeWidth="2.2"
             strokeLinejoin="round"
             strokeDasharray="190 95"
             fontFamily="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
@@ -111,16 +111,18 @@ export const SplashScreen3D: React.FC<SplashScreen3DProps> = ({
           </text>
         </svg>
 
-        <p className="mt-1 text-[11px] font-semibold tracking-[0.26em] uppercase text-teal-200/80">
-          ATOL SHIELD · AI Security Perimeter
+        <p className="mt-1 text-[11px] font-semibold tracking-[0.26em] uppercase text-amber-200/90">
+          ATOL THREAT MESH GLOBAL · B2B Intelligence
         </p>
 
-        <div className="w-48 h-1 mt-5 overflow-hidden rounded-full bg-slate-800/90">
+        <div className="w-48 h-1 mt-5 overflow-hidden rounded-full bg-stone-800/90">
           <div
-            className="h-full bg-gradient-to-r from-teal-300 via-amber-300 to-teal-400 shadow-[0_0_12px_#fbbf24]"
+            className="h-full bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-500 shadow-[0_0_14px_#fbbf24]"
             style={{ animation: `atolLoadBar ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1) forwards` }}
           />
         </div>
+      </div>
+
       </div>
     </div>
   );
