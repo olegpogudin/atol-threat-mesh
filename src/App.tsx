@@ -3377,7 +3377,8 @@ if (revokedMsg) {
         )}
 
         <footer className="footer-note">
-          <span>ATOL THREAT MESH GLOBAL <span style={{ color: '#fbbf24' }}>—</span> B2B THREAT INTELLIGENCE &amp; 4-IN-1 SECURITY SUITE</span>
+          <span>ATOL THREAT MESH GLOBAL <span style={{ color: '#fbbf24' }}>—</span> B2B THREAT INTELLIGENCE &amp; 4-IN-1 SECURITY SUITE</span> <div style={{ display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap', marginTop: 8, fontSize: 11 }}>
+              
           
               {(isTwa ? (['terms', 'privacy'] as const) : (['terms', 'privacy', 'refund'] as const)).map((doc) => (
                 <button
