@@ -2277,15 +2277,16 @@ if (revokedMsg) {
 
         <div className="top-status" data-testid="status-firewall">
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-            <span className="status-dot" style={{ width: '10px', height: '10px', flexShrink: 0, background: isActive === false ? '#f43f5e' : '#10b981', boxShadow: isActive === false ? '0 0 10px #f43f5e' : '0 0 10px #10b981' }} />
-            <span style={{
-              fontSize: '20px',
-              fontWeight: 900,
-              letterSpacing: '0.05em',
-              lineHeight: 1.1,
-              color: isActive === false ? '#fda4af' : '#34d399',
-              textShadow: isActive === false ? '0 1px 0 #881337, 0 3px 8px rgba(244, 63, 94, 0.4)' : '0 1px 0 #064e3b, 0 2px 0 #022c22, 0 4px 10px rgba(16, 185, 129, 0.4)'
-            }}>
+            <span className="status-dot" style={{ width: '10px', height: '10px', flexShrink: 0, background: isActive === false ? '#f43f5e' : '#fbbf24', boxShadow: isActive === false ? '0 0 10px #f43f5e' : '0 0 12px #fbbf24' }} />
+                <span style={{
+                  fontSize: '20px',
+                  fontWeight: 900,
+                  letterSpacing: '0.05em',
+                  lineHeight: 1.1,
+                  color: isActive === false ? '#fda4af' : '#fde68a',
+                  textShadow: isActive === false ? '0 1px 0 #881337, 0 3px 8px rgba(244, 63, 94, 0.4)' : '0 1px 0 #78350f, 0 2px 0 #451a03, 0 4px 14px rgba(251, 191, 36, 0.45)'
+                }}>
+
               {summary.isLoading ? t.checking : isActive ? 'ECOSYSTEM ATOL ACTIVE' : isActive === false ? t.degraded : t.unknown}
               
             </span>
@@ -2473,25 +2474,50 @@ if (revokedMsg) {
                     paddingRight: 16,
                   }}
                 >
-                  <div>🌐 ATOL THREAT MESH GLOBAL · Instructions</div>
-                  <div style={{ fontSize: 11, fontWeight: 500, color: '#fef3c7', opacity: 0.92, marginTop: 2 }}>
-                    4-in-1 Enterprise Security Hub &amp; Zero-Retention SHA-256 Mesh
-                  </div>
+                  {(() => {
+                    const m = ({
+                      en: ['ATOL THREAT MESH GLOBAL · Instructions', '5-in-1 Enterprise Security Hub & Zero-Retention SHA-256 Mesh', 'Unified B2B Threat Intelligence & 5-in-1 Protection Suite', 'ATOL THREAT MESH GLOBAL unites real-time SHA-256 threat intelligence with all 4 ECOSYSTEM ATOL defense engines in one 5-in-1 zero-retention command center.', '1. Inspect live global SHA-256 signatures or verify suspicious text locally in your browser (100% private).', '2. Switch between ATOL SHIELD, Scam & Link Guard, Doc Scanner, and Code Fixer below for instant deep inspection.', '3. Connect enterprise gateways and AI agents via OpenAPI 3.1 or llms.txt with sub-3-second response times.'],
+                      uk: ['ATOL THREAT MESH GLOBAL · Інструкція', 'Корпоративний центр безпеки 5-в-1 та мережа SHA-256 без збереження даних', 'Єдина B2B-розвідка загроз та комплекс захисту 5-в-1', 'ATOL THREAT MESH GLOBAL об’єднує глобальні SHA-256 сигнатури загроз у реальному часі з усіма 4 модулями захисту ECOSYSTEM ATOL у єдиному центрі 5-в-1.', '1. Переглядайте живі глобальні SHA-256 сигнатури або перевіряйте підозрілий текст локально у браузері (100% приватно).', '2. Перемикайтеся між ATOL SHIELD, Scam & Link Guard, Doc Scanner та Code Fixer нижче для глибокої перевірки.', '3. Підключайте корпоративні ШІ-шлюзи та агентів через OpenAPI 3.1 або llms.txt із відгуком до 3 секунд.'],
+                      ru: ['ATOL THREAT MESH GLOBAL · Инструкция', 'Корпоративный центр безопасности 5-в-1 и сеть SHA-256 без хранения данных', 'Единая B2B-разведка угроз и комплекс защиты 5-в-1', 'ATOL THREAT MESH GLOBAL объединяет глобальные SHA-256 сигнатуры угроз в реальном времени со всеми 4 модулями защиты ECOSYSTEM ATOL в едином центре 5-в-1.', '1. Изучайте живые глобальные SHA-256 сигнатуры или проверяйте подозрительный текст локально в браузерe (100% приватно).', '2. Переключайтесь между ATOL SHIELD, Scam & Link Guard, Doc Scanner и Code Fixer ниже для глубокой проверки.', '3. Подключайте корпоративные ИИ-шлюзы и агентов через OpenAPI 3.1 или llms.txt с откликом до 3 секунд.'],
+                      pl: ['ATOL THREAT MESH GLOBAL · Instrukcja', 'Centrum bezpieczeństwa 5-w-1 i sieć SHA-256 Zero-Retention', 'Zunifikowana analiza zagrożeń B2B i pakiet ochrony 5-w-1', 'ATOL THREAT MESH GLOBAL łączy sygnatury zagrożeń SHA-256 w czasie rzeczywistym ze wszystkimi 4 silnikami ECOSYSTEM ATOL w centrum 5-w-1.', '1. Sprawdzaj globalne sygnatury SHA-256 na żywo lub weryfikuj tekst lokalnie w przeglądarce (100% prywatnie).', '2. Przełączaj się między ATOL SHIELD, Scam & Link Guard, Doc Scanner i Code Fixer poniżej.', '3. Integruj bramy korporacyjne i agentów AI przez OpenAPI 3.1 lub llms.txt z czasem odpowiedzi poniżej 3 sekund.'],
+                      de: ['ATOL THREAT MESH GLOBAL · Anleitung', '5-in-1 Enterprise Security Hub & Zero-Retention SHA-256 Mesh', 'Einheitliche B2B-Bedrohungsanalyse & 5-in-1-Schutzsuite', 'ATOL THREAT MESH GLOBAL vereint Echtzeit-SHA-256-Bedrohungsdaten mit allen 4 ECOSYSTEM ATOL-Schutzmodulen in einem 5-in-1-Center.', '1. Prüfen Sie globale SHA-256-Signaturen live oder testen Sie verdächtige Texte lokal im Browser (100% privat).', '2. Wechseln Sie unten zwischen ATOL SHIELD, Scam & Link Guard, Doc Scanner und Code Fixer.', '3. Verbinden Sie Enterprise-Gateways und KI-Agenten per OpenAPI 3.1 oder llms.txt unter 3 Sekunden Antwortzeit.'],
+                      fr: ['ATOL THREAT MESH GLOBAL · Mode d’emploi', 'Hub de sécurité 5-en-1 et réseau SHA-256 sans rétention', 'Renseignement B2B unifié et suite de protection 5-en-1', 'ATOL THREAT MESH GLOBAL réunit les signatures SHA-256 en temps réel et les 4 moteurs ECOSYSTEM ATOL dans un centre 5-en-1.', '1. Consultez les signatures SHA-256 mondiales en direct ou vérifiez un texte localement dans votre navigateur (100% privé).', '2. Basculez ci-dessous entre ATOL SHIELD, Scam & Link Guard, Doc Scanner et Code Fixer.', '3. Connectez vos passerelles et agents IA via OpenAPI 3.1 ou llms.txt avec une réponse en moins de 3 secondes.'],
+                      es: ['ATOL THREAT MESH GLOBAL · Instrucciones', 'Centro de seguridad 5-en-1 y red SHA-256 sin retención', 'Inteligencia de amenazas B2B y suite de protección 5-en-1', 'ATOL THREAT MESH GLOBAL une firmas SHA-256 en tiempo real con los 4 motores de defensa ECOSYSTEM ATOL en un centro 5-en-1.', '1. Inspeccione firmas globales SHA-256 en vivo o verifique texto sospechoso localmente en su navegador (100% privado).', '2. Alterne entre ATOL SHIELD, Scam & Link Guard, Doc Scanner y Code Fixer abajo.', '3. Conecte pasarelas empresariales y agentes IA mediante OpenAPI 3.1 o llms.txt en menos de 3 segundos.'],
+                      it: ['ATOL THREAT MESH GLOBAL · Istruzioni', 'Hub di sicurezza 5-in-1 e rete SHA-256 Zero-Retention', 'Threat Intelligence B2B unificata e suite di protezione 5-in-1', 'ATOL THREAT MESH GLOBAL unisce firme SHA-256 in tempo reale con tutti e 4 i motori ECOSYSTEM ATOL in un centro 5-in-1.', '1. Esamina le firme globali SHA-256 live o verifica testi sospetti localmente nel browser (100% privato).', '2. Passa tra ATOL SHIELD, Scam & Link Guard, Doc Scanner e Code Fixer qui sotto.', '3. Collega gateway aziendali e agenti AI tramite OpenAPI 3.1 o llms.txt con risposta inferiore a 3 secondi.'],
+                      ja: ['ATOL THREAT MESH GLOBAL · 操作ガイド', '5-in-1 エンタープライズセキュリティハブ & ゼロ保持 SHA-256 メッシュ', '統合 B2B 脅威インテリジェンス & 5-in-1 保護スイート', 'ATOL THREAT MESH GLOBAL はリアルタイムの SHA-256 脅威情報と ECOSYSTEM ATOL の全4エンジンを 5-in-1 で統合します。', '1. グローバル SHA-256 署名をリアルタイムで確認、またはブラウザ内でローカル検証（100% プライベート）。', '2. 下部から ATOL SHIELD、Scam & Link Guard、Doc Scanner、Code Fixer を切り替えて詳細検査。', '3. OpenAPI 3.1 または llms.txt で企業ゲートウェイや AI エージェントを3秒未満の応答で接続。'],
+                      zh: ['ATOL THREAT MESH GLOBAL · 使用说明', '5合1企业安全中心与零留存 SHA-256 威胁网格', '统一 B2B 威胁情报与 5合1 防护套件', 'ATOL THREAT MESH GLOBAL 将实时 SHA-256 威胁情报与 ECOSYSTEM ATOL 全部 4 大防御引擎融为 5合1 中心。', '1. 实时查看全球 SHA-256 威胁签名，或在浏览器本地验证可疑文本（100% 隐私）。', '2. 在下方切换 ATOL SHIELD、Scam & Link Guard、Doc Scanner 和 Code Fixer 进行深度检测。', '3. 通过 OpenAPI 3.1 或 llms.txt 连接企业网关与 AI 智能体，响应时间低于 3 秒。'],
+                      ko: ['ATOL THREAT MESH GLOBAL · 사용 안내', '5-in-1 엔터프라이즈 보안 허브 및 제로 보존 SHA-256 메시', '통합 B2B 위협 인텔리전스 및 5-in-1 보호 스위트', 'ATOL THREAT MESH GLOBAL은 실시간 SHA-256 위협 인텔리전스와 4가지 ECOSYSTEM ATOL 엔진을 5-in-1으로 통합합니다.', '1. 실시간 글로벌 SHA-256 시그니처를 확인하거나 브라우저에서 로컬로 의심 텍스트를 검증하세요 (100% 비공개).', '2. 아래에서 ATOL SHIELD, Scam & Link Guard, Doc Scanner, Code Fixer 간에 전환하여 정밀 검사하세요.', '3. OpenAPI 3.1 또는 llms.txt를 통해 기업 게이트웨이 및 AI 에이전트를 3초 이내 응답으로 연결하세요.'],
+                      th: ['ATOL THREAT MESH GLOBAL · คู่มือการใช้งาน', 'ศูนย์ความปลอดภัยองค์กร 5-in-1 และเครือข่าย SHA-256 ไม่เก็บข้อมูล', 'ระบบข่าวกรองภัยคุกคาม B2B และชุดป้องกัน 5-in-1', 'ATOL THREAT MESH GLOBAL รวมข่าวกรองภัยคุกคาม SHA-256 แบบเรียลไทม์เข้ากับระบบป้องกันทั้ง 4 ของ ECOSYSTEM ATOL ในศูนย์เดียว 5-in-1', '1. ตรวจสอบลายเซ็น SHA-256 ทั่วโลกแบบสด หรือตรวจสอบข้อความต้องสงสัยในเบราว์เซอร์ของคุณ (ส่วนตัว 100%)', '2. สลับใช้งานระหว่าง ATOL SHIELD, Scam & Link Guard, Doc Scanner และ Code Fixer ด้านล่าง', '3. เชื่อมต่อเกตเวย์องค์กรและ AI เอเจนต์ผ่าน OpenAPI 3.1 หรือ llms.txt ด้วยเวลาตอบสนองต่ำกว่า 3 วินาที'],
+                    } as Record<string, string[]>)[lang] || [
+                      'ATOL THREAT MESH GLOBAL · Instructions',
+                      '5-in-1 Enterprise Security Hub & Zero-Retention SHA-256 Mesh',
+                      'Unified B2B Threat Intelligence & 5-in-1 Protection Suite',
+                      'ATOL THREAT MESH GLOBAL unites real-time SHA-256 threat intelligence with all 4 ECOSYSTEM ATOL defense engines in one 5-in-1 zero-retention command center.',
+                      '1. Inspect live global SHA-256 signatures or verify suspicious text locally in your browser (100% private).',
+                      '2. Switch between ATOL SHIELD, Scam & Link Guard, Doc Scanner, and Code Fixer below for instant deep inspection.',
+                      '3. Connect enterprise gateways and AI agents via OpenAPI 3.1 or llms.txt with sub-3-second response times.',
+                    ];
+                    return (
+                      <>
+                        <div>🌐 {m[0]}</div>
+                        <div style={{ fontSize: 11, fontWeight: 500, color: '#fef3c7', opacity: 0.92, marginTop: 2 }}>{m[1]}</div>
+                        <div style={{ marginTop: 10, fontSize: 12.5, lineHeight: 1.55, color: '#e2e8f0', textAlign: 'left', fontWeight: 400 }}>
+                          <div style={{ fontWeight: 700, marginBottom: 4, color: '#fde68a' }}>{m[2]}</div>
+                          <div style={{ marginBottom: 8, color: '#cbd5e1' }}>{m[3]}</div>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, color: '#cbd5e1' }}>
+                            <div>{m[4]}</div>
+                            <div>{m[5]}</div>
+                            <div>{m[6]}</div>
+                          </div>
+                        </div>
+                      </>
+                    );
+                  })()}
                 </summary>
-                <div style={{ marginTop: 10, fontSize: 12.5, lineHeight: 1.55, color: '#e2e8f0' }}>
-                  <div style={{ fontWeight: 700, marginBottom: 4, color: '#fde68a' }}>
-                    Unified B2B Threat Intelligence &amp; 4-in-1 Protection Suite
-                  </div>
-                  <div style={{ marginBottom: 8, color: '#cbd5e1' }}>
-                    ATOL THREAT MESH GLOBAL unites real-time SHA-256 threat intelligence with all 4 ECOSYSTEM ATOL defense engines in one zero-retention command center.
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4, color: '#cbd5e1' }}>
-                    <div>1. Inspect live global SHA-256 signatures or verify suspicious text locally in your browser (100% private).</div>
-                    <div>2. Switch between ATOL SHIELD, Scam &amp; Link Guard, Doc Scanner, and Code Fixer below for instant deep inspection.</div>
-                    <div>3. Connect enterprise gateways and AI agents via OpenAPI 3.1 or llms.txt with sub-3-second response times.</div>
-                  </div>
-                </div>
               </details>
+
+
+
 
               <details
                 style={{
