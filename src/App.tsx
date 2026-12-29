@@ -2906,21 +2906,56 @@ if (revokedMsg) {
 
 
         <section className="stats-strip" aria-label={t.statStatus}>
-          <div className="stat-cell" data-testid="status-protection">
-            <div>
-              <div className="stat-label">{t.statStatus}</div>
-              <div className="stat-value ok">
-                {summary.isLoading
-                  ? t.statChecking
-                  : summary.data?.status === 'ACTIVE'
-                    ? t.statActive
-                    : summary.data?.status === 'DEGRADED'
-                      ? t.statDegraded
-                      : t.statNoData}
-              </div>
-            </div>
-            <Activity size={19} className="stat-icon" />
-          </div>
+          <div
+                  className="stat-cell"
+                  data-testid="status-protection"
+                  style={{
+                    borderColor: 'rgba(251, 191, 36, 0.45)',
+                    background: 'linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(15, 23, 42, 0.92))',
+                    boxShadow: '0 6px 22px rgba(245, 158, 11, 0.16)',
+                  }}
+                >
+                  <div>
+                    <div className="stat-label" style={{ color: '#fde68a', fontWeight: 800, letterSpacing: '0.07em' }}>
+                      THREAT MESH GLOBAL
+                    </div>
+                    <div
+                      className="stat-value ok"
+                      style={{
+                        color: isActive === false ? '#fda4af' : '#fbbf24',
+                        WebkitTextFillColor: isActive === false ? '#fda4af' : '#fbbf24',
+                        letterSpacing: '0.24em',
+                        fontWeight: 900,
+                        textShadow: '0 0 14px rgba(251, 191, 36, 0.45)',
+                      }}
+                    >
+                      {summary.isLoading ? t.statChecking : summary.data?.status === 'ACTIVE' ? 'ACTIVE' : summary.data?.status === 'DEGRADED' ? t.statDegraded : t.statNoData}
+                    </div>
+                  </div>
+                  <svg width="36" height="36" viewBox="0 0 64 64" fill="none" style={{ flexShrink: 0, filter: 'drop-shadow(0 0 8px rgba(251, 191, 36, 0.45))' }}>
+                    <defs>
+                      <linearGradient id="gold3dShield" x1="16" y1="12" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#fef3c7" />
+                        <stop offset="45%" stopColor="#fbbf24" />
+                        <stop offset="100%" stopColor="#b45309" />
+                      </linearGradient>
+                    </defs>
+                    <ellipse cx="32" cy="32" rx="28" ry="12" transform="rotate(-24 32 32)" stroke="#fde68a" strokeWidth="1.4" strokeDasharray="3 3" opacity="0.75" />
+                    <circle cx="32" cy="32" r="19" stroke="#38bdf8" strokeWidth="1.1" opacity="0.55" />
+                    <ellipse cx="32" cy="32" rx="9" ry="19" stroke="#38bdf8" strokeWidth="0.9" opacity="0.45" />
+                    <line x1="13" y1="32" x2="51" y2="32" stroke="#38bdf8" strokeWidth="0.9" opacity="0.45" />
+                    <path d="M32 13L46 19V31C46 41 39.8 49.4 32 52C24.2 49.4 18 41 18 31V19L32 13Z" fill="url(#gold3dShield)" stroke="#fef08a" strokeWidth="1.4" />
+                    <path d="M27.5 32.5L30.8 35.8L37 28.8" stroke="#451a03" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                    <g transform="translate(47 11) rotate(32)">
+                      <rect x="-2.5" y="-2.5" width="5" height="5" rx="1" fill="#fef08a" />
+                      <rect x="-8.5" y="-1.5" width="5" height="3" rx="0.6" fill="#38bdf8" />
+                      <rect x="3.5" y="-1.5" width="5" height="3" rx="0.6" fill="#38bdf8" />
+                    </g>
+                    <path d="M11 16C13 13 16 11 19 11" stroke="#fde68a" strokeWidth="1.5" strokeLinecap="round" />
+                    <path d="M13.5 18.5C15 16.5 17 15.2 19 15.2" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" />
+                  </svg>
+                </div>
+
           <div className="stat-cell" data-testid="text-blocked-total">
             <div>
               <div className="stat-label">{t.statBlocked}</div>
@@ -3405,7 +3440,7 @@ if (revokedMsg) {
         )}
 
         <footer className="footer-note">
-          <span>ATOL THREAT MESH GLOBAL <span style={{ color: '#fbbf24' }}>—</span> B2B THREAT INTELLIGENCE &amp; 4-IN-1 SECURITY SUITE</span> <div style={{ display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap', marginTop: 8, fontSize: 11 }}>
+          <span>ATOL THREAT MESH GLOBAL <span style={{ color: '#fbbf24' }}>—</span> B2B THREAT INTELLIGENCE &amp; 5-IN-1 SECURITY SUITE</span> <div style={{ display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap', marginTop: 8, fontSize: 11 }}>
               
           
               {(isTwa ? (['terms', 'privacy'] as const) : (['terms', 'privacy', 'refund'] as const)).map((doc) => (
