@@ -3503,7 +3503,7 @@ if (revokedMsg) {
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '6px' }}>
-              <div style={{ fontSize: '16px', fontWeight: 800, color: '#86efac' }}>{activeUx.guideTitle}</div>
+              <div style={{ fontSize: '16px', fontWeight: 800, color: '#fde68a' }}>ATOL THREAT MESH GLOBAL · B2B Plans Guide</div>
               <button
                 type="button"
                 onClick={() => setPlansGuideOpen(false)}
@@ -3521,78 +3521,78 @@ if (revokedMsg) {
               </button>
             </div>
             <p style={{ margin: '0 0 12px', fontSize: '12.5px', color: '#94a3b8', lineHeight: 1.5 }}>
-              {activeUx.guideSub}
+              Compare 5-in-1 Enterprise Threat Mesh tiers and individual module plans below.
             </p>
             <div style={{ display: 'flex', gap: '6px', marginBottom: '12px', flexWrap: 'wrap' }}>
-                                          {([
-                                { id: 'all', label: 'All-in-One / API' },
-                                { id: 'ds', label: 'Doc Scanner' },
-                                { id: 'sg', label: 'Scam Guard' },
-                                { id: 'cf', label: 'Code Fixer' }
-                            ] as const).map((tb) => {
-                                const isAct = guideTab === tb.id;
-                                return (
-                                    <button
-                                        key={tb.id}
-                                        type="button"
-                                        onClick={() => setGuideTab(tb.id)}
-                                        style={{
-                                            flex: 1,
-                                            minWidth: '105px',
-                                            padding: '6px 8px',
-                                            borderRadius: '8px',
-                                            cursor: 'pointer',
-                                            fontSize: '11.5px',
-                                            fontWeight: 700,
-                                            border: isAct ? '1px solid #4ade80' : '1px solid rgba(56, 189, 248, 0.25)',
-                                            background: isAct ? 'rgba(34, 197, 94, 0.18)' : 'rgba(15, 23, 42, 0.75)',
-                                            color: isAct ? '#86efac' : '#cbd5e1'
-                                        }}
-                                    >
-                                        {tb.label}
-                                    </button>
-                                );
-                            })}
-                        </div>
-                        <div style={{ display: 'grid', gap: '10px', marginBottom: '14px' }}>
-                            {(guideTab === 'all' ? activeUx.items : guideTab === 'ds' ? [
-                                { name: '1. Doc Scanner Free', price: '$0 / mo', badge: 'Free tier', text: '3 document scans/day · Zero-Retention RAM audit & automatic PII masking.' },
-                                { name: '2. Doc Scanner Personal', price: '$2.99 / mo', badge: 'Individual', text: '500 scans/month · Personal API key (ds_...) for ATOL DOC SCANNER (2-3 devices).' },
-                                { name: '3. Doc Scanner Family', price: '$5.99 / mo', badge: 'Best value', text: '2,000 scans/month · Family API key (ds_fam_...) for ATOL DOC SCANNER.' }
-                            ] : guideTab === 'sg' ? [
-                                { name: '1. Scam Guard Free', price: '$0 / mo', badge: 'Free tier', text: '5 link, SMS & job scam checks/day included.' },
-                                { name: '2. Scam Guard Personal', price: '$2.99 / mo', badge: 'Individual', text: '500 checks/month · Personal API key (sg_...) for ATOL Scam & Link Guard.' },
-                                { name: '3. Scam Guard Family', price: '$5.99 / mo', badge: 'Best value', text: '2,000 checks/month · Family API key (sg_fam_...) for ATOL Scam & Link Guard.' }
-                            ] : [
-                                { name: '1. Code Fixer Free', price: '$0 / mo', badge: 'Free tier', text: '5 AI security & code repairs/24h (up to 5,000 chars) included.' },
-                                { name: '2. Code Fixer PRO', price: '$9.99 / mo', badge: 'Developers', text: '150 repairs/month (up to 20,000 chars) · Personal API key (cf_pro_...) for ATOL Code Fixer.' },
-                                { name: '3. Code Fixer Studio & API', price: '$19.99 / mo', badge: 'Pro Studio', text: '350 repairs/month (up to 35,000 chars) · Key (cf_studio_...) or FREE with Enterprise Mesh ($99).' }
-                            ]).map((item, idx) => (
-
+              {([
+                { id: 'all', label: '5-in-1 Threat Mesh' },
+                { id: 'ds', label: 'Doc Scanner' },
+                { id: 'sg', label: 'Scam Guard' },
+                { id: 'cf', label: 'Code Fixer' }
+              ] as const).map((tb) => {
+                const isAct = guideTab === tb.id;
+                return (
+                  <button
+                    key={tb.id}
+                    type="button"
+                    onClick={() => setGuideTab(tb.id)}
+                    style={{
+                      flex: 1,
+                      minWidth: '105px',
+                      padding: '6px 8px',
+                      borderRadius: '8px',
+                      cursor: 'pointer',
+                      fontSize: '11.5px',
+                      fontWeight: 700,
+                      border: isAct ? '1px solid #fbbf24' : '1px solid rgba(56, 189, 248, 0.25)',
+                      background: isAct ? 'rgba(251, 191, 36, 0.18)' : 'rgba(15, 23, 42, 0.75)',
+                      color: isAct ? '#fde68a' : '#cbd5e1'
+                    }}
+                  >
+                    {tb.label}
+                  </button>
+                );
+              })}
+            </div>
+            <div style={{ display: 'grid', gap: '10px', marginBottom: '14px' }}>
+              {(guideTab === 'all' ? [
+                { name: '1. Sandbox Free', price: '$0 / mo', badge: 'Free tier', text: '5 checks/day · Local browser SHA-256 check (100% private) & live global threat preview.' },
+                { name: '2. Team 5-in-1', price: '$99 / mo', badge: 'Teams', text: '50,000 checks/mo (max 2,500/day) · Unified API key for all 5 ATOL security engines.' },
+                { name: '3. Business 5-in-1', price: '$149 / mo', badge: 'Most popular B2B', text: '150,000 checks/mo (max 7,500/day) · Real-time SHA-256 Threat Mesh + full 5-in-1 suite.' },
+                { name: '4. Enterprise Global Mesh', price: '$299 / mo', badge: 'Enterprise SLA', text: '500,000+ checks/mo · Unlimited live SHA-256 signature feed (1,518+), OpenAPI 3.1 / MCP & priority SLA.' }
+              ] : guideTab === 'ds' ? [
+                { name: '1. Doc Scanner Free', price: '$0 / mo', badge: 'Free tier', text: '3 document scans/day · Zero-Retention RAM audit & automatic PII masking.' },
+                { name: '2. Doc Scanner Personal', price: '$2.99 / mo', badge: 'Individual', text: '500 scans/month · Personal API key (ds_...) for ATOL DOC SCANNER (2-3 devices).' },
+                { name: '3. Doc Scanner Family', price: '$5.99 / mo', badge: 'Best value', text: '2,000 scans/month · Family API key (ds_fam_...) for ATOL DOC SCANNER.' }
+              ] : guideTab === 'sg' ? [
+                { name: '1. Scam Guard Free', price: '$0 / mo', badge: 'Free tier', text: '5 link, SMS & job scam checks/day included.' },
+                { name: '2. Scam Guard Personal', price: '$2.99 / mo', badge: 'Individual', text: '500 checks/month · Personal API key (sg_...) for ATOL Scam & Link Guard.' },
+                { name: '3. Scam Guard Family', price: '$5.99 / mo', badge: 'Best value', text: '2,000 checks/month · Family API key (sg_fam_...) for ATOL Scam & Link Guard.' }
+              ] : [
+                { name: '1. Code Fixer Free', price: '$0 / mo', badge: 'Free tier', text: '5 AI security & code repairs/24h (up to 5,000 chars) included.' },
+                { name: '2. Code Fixer PRO', price: '$9.99 / mo', badge: 'Developers', text: '150 repairs/month (up to 20,000 chars) · Personal API key (cf_pro_...) for ATOL Code Fixer.' },
+                { name: '3. Code Fixer Studio & API', price: '$19.99 / mo', badge: 'Pro Studio', text: '350 repairs/month (up to 35,000 chars) · Key (cf_studio_...) for ATOL Code Fixer.' }
+              ]).map((item, idx) => (
                 <div
                   key={idx}
                   style={{
                     padding: '12px 14px',
                     borderRadius: '12px',
-                    border: '1px solid rgba(56, 189, 248, 0.22)',
+                    border: guideTab === 'all' && idx >= 2 ? '1px solid rgba(251, 191, 36, 0.45)' : '1px solid rgba(56, 189, 248, 0.22)',
                     background: 'rgba(15, 23, 42, 0.75)'
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                      <span style={{ fontSize: '14px', fontWeight: 800, color: '#f8fafc' }}>{item.name}</span>
-                      <span style={{ fontSize: '13px', fontWeight: 800, color: '#fde047' }}>{item.price}</span>
-                    </div>
-                    <div style={{ fontSize: '11px', fontWeight: 700, color: '#4ade80', marginBottom: '4px' }}>{item.badge}</div>
-                    {guideTab === 'all' && idx === 3 && (
-                      <div style={{ display: 'inline-block', padding: '4px 8px', borderRadius: 7, background: 'rgba(250, 204, 21, 0.14)', border: '1px solid rgba(250, 204, 21, 0.45)', color: '#fde047', fontSize: '11px', fontWeight: 800, marginBottom: '6px' }}>
-                        🎁 BONUS: FREE ATOL Code Fixer Studio &amp; API ($19.99/mo value)
-                      </div>
-                    )}
-                    <div style={{ fontSize: '12px', color: '#cbd5e1', lineHeight: 1.45 }}>
-                      {item.text} {guideTab === 'all' && <span style={{ color: '#38bdf8', fontWeight: 700 }}>+ Scam &amp; Link Guard, Doc Scanner &amp; Code Fixer.</span>}
-                    </div>
-                 </div> 
+                    <span style={{ fontSize: '14px', fontWeight: 800, color: '#f8fafc' }}>{item.name}</span>
+                    <span style={{ fontSize: '13px', fontWeight: 800, color: '#fde047' }}>{item.price}</span>
+                  </div>
+                  <div style={{ fontSize: '11px', fontWeight: 700, color: guideTab === 'all' && idx >= 2 ? '#fde68a' : '#4ade80', marginBottom: '4px' }}>{item.badge}</div>
+                  <div style={{ fontSize: '12px', color: '#cbd5e1', lineHeight: 1.45 }}>
+                    {item.text}
+                  </div>
+                </div>
               ))}
+
             </div>
             <div
               style={{
@@ -3750,9 +3750,10 @@ function SupportModal() {
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <Shield size={18} color="#2dd4bf" />
-            <strong style={{ fontSize: 14, letterSpacing: '0.03em' }}>
-              ATOL <span style={{ color: '#2dd4bf' }}>+</span> SUPPORT AI
-            </strong>
+           <strong style={{ fontSize: 14, letterSpacing: '0.03em', color: '#fde68a' }}>
+                  ATOL THREAT MESH · SUPPORT AI
+                </strong>
+            
             <span style={{
               fontSize: 10, fontWeight: 600, letterSpacing: '0.05em',
               color: '#2dd4bf', background: 'rgba(45, 212, 191, 0.12)',
@@ -3860,12 +3861,13 @@ function PlansModal() {
     const payBase = 'https:' + '/' + '/app.agentaos.ai' + '/pay/';
 
     const tiersByTab: Record<'all' | 'ds' | 'sg' | 'cf', Array<{ name: string; price: string; desc: string; url: string }>> = {
-        all: [
-            { name: 'Starter Free', price: '$0 / mo', desc: '5 checks/day · Live Shield, Mesh view & Scam & Link Guard', url: '' },
-            { name: 'Lite', price: '$9 / mo', desc: '5,000 checks/mo (max 300/day) · Ad-free + personal API key (atol_lite_...)', url: payBase + '4jH_WDbqyY_l' + String.fromCharCode(79) + 'tyh9u8xSg' },
-            { name: 'Pro API', price: '$29 / mo', desc: '20,000 checks/mo (max 1,500/day) · Priority AI guard + personal key (atol_pro_...)', url: payBase + 'AN_fhaKZ2xKHsmCmhHZGeQ' },
-            { name: 'Enterprise Mesh', price: '$99 / mo', desc: '100,000 checks/mo (max 10,000/day) · HMAC-SHA256 Mesh + FREE ATOL Code Fixer Studio & API ($19.99/mo value)', url: payBase + 'ZJ68I1' + String.fromCharCode(79) + 'KNJv12b' + String.fromCharCode(79) + 'Mz1l7LQ' }
-        ],
+    all: [
+      { name: 'Sandbox Free', price: '$0 / mo', desc: '5 checks/day · Local browser SHA-256 check & live preview feed', url: '' },
+      { name: 'Team 5-in-1', price: '$99 / mo', desc: '50,000 checks/mo (max 2,500/day) · All 5 ATOL engines + API key', url: payBase + 'ZJ68I1' + String.fromCharCode(79) + 'KNJv12b' + String.fromCharCode(79) + 'Mz1l7LQ' },
+      { name: 'Business 5-in-1', price: '$149 / mo', desc: '150,000 checks/mo (max 7,500/day) · Real-time SHA-256 Mesh + 5-in-1 suite', url: payBase + 'VY9sVif65An_iFCd94RWgw' },
+      { name: 'Enterprise Global Mesh', price: '$299 / mo', desc: '500,000+ checks/mo · Unlimited live SHA-256 feed (1,518+) & High-RPS SLA', url: payBase + 'wyCMpaEbZHmI6D6zuCLfxA' }
+    ],
+
         ds: [
             { name: 'Doc Scanner Free', price: '$0 / mo', desc: '3 document scans/day · Zero-Retention RAM audit & PII masking', url: '' },
             { name: 'Doc Scanner Personal', price: '$2.99 / mo', desc: '500 scans/mo · Personal key (ds_...) for ATOL DOC SCANNER', url: payBase + '5_dwK13BH-NaDyFGs79Qvw' },
