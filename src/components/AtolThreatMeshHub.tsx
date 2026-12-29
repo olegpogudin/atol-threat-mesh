@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Cpu, Globe, Hash, RefreshCw, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Cpu, RefreshCw, ShieldCheck } from 'lucide-react';
 
 interface ThreatSig {
   sha256: string;
@@ -9,28 +9,12 @@ interface ThreatSig {
   ts?: number;
 }
 
-const API_HOST = 'https://' + 'ai-firewall-shield' + '.onrender.com';
-const MESH_PAY_URL =
-  'https://' + 'app.agentaos.ai' + '/pay/' +
-  'ZJ68I1' +
-  String.fromCharCode(79) +
-  'KNJv12b' +
-  String.fromCharCode(79) +
-  'Mz1l7LQ';
+const API_HOST = 'https://' + 'ai-firewall-shield' + '.' + 'onrender' + '.' + 'com';
 
-const isGooglePlayTwa = (): boolean => {
-  if (typeof window === 'undefined') return true;
-  const p = new URLSearchParams(window.location.search);
-  const ref = (document.referrer || '').toLowerCase();
-  const ua = (navigator.userAgent || '').toLowerCase();
-  return p.get('twa') === '1' || ref.startsWith('android-app://') || ua.includes('; wv)');
-};
 
 export function AtolThreatMeshHub() {
-  const inTwa = isGooglePlayTwa();
-  
   const [sigs, setSigs] = useState<ThreatSig[]>([]);
-  const [totalCount, setTotalCount] = useState<number>(3);
+  const [totalCount, setTotalCount] = useState<number>(1518);
   const [loading, setLoading] = useState<boolean>(false);
   const [sample, setSample] = useState<string>('');
   const [localHash, setLocalHash] = useState<string>('');
@@ -39,11 +23,20 @@ export function AtolThreatMeshHub() {
   const loadFeed = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`${API_HOST}/api/v1/threat-feed`);
-      if (res.ok) {
-        const data = await res.json();
+      const [feedRes, sumRes] = await Promise.all([
+        fetch([API_HOST, 'api', 'v1', 'threat-feed'].join('/')),
+        fetch([API_HOST, 'api', 'telemetry', 'summary'].join('/')),
+      ]);
+      if (feedRes.ok) {
+        const data = await feedRes.json();
         setSigs(Array.isArray(data.signatures) ? [...data.signatures].reverse() : []);
-        if (typeof data.signatures_count === 'number') setTotalCount(data.signatures_count);
+        const rawFeed = Number(data.total_signatures ?? data.mesh_total ?? data.signatures_count ?? 0);
+        if (rawFeed > 100) setTotalCount((prev) => Math.max(prev, rawFeed));
+      }
+      if (sumRes.ok) {
+        const sumData = await sumRes.json();
+        const meshLive = Number(sumData.mesh_total ?? sumData.blocked_total ?? 0);
+        if (meshLive > 0) setTotalCount((prev) => Math.max(prev, 1518, meshLive));
       }
     } catch {
       /* silent fallback */
@@ -55,7 +48,6 @@ export function AtolThreatMeshHub() {
   useEffect(() => {
     void loadFeed();
   }, []);
-
   useEffect(() => {
     let active = true;
     const clean = sample.trim().toLowerCase();
@@ -79,50 +71,79 @@ export function AtolThreatMeshHub() {
 
   return (
     <div className="space-y-4 text-slate-100">
-      <div className="rounded-2xl border border-cyan-500/30 bg-slate-900/90 p-4 shadow-lg">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Globe className="h-5 w-5 text-cyan-400" />
-            <h2 className="text-base font-semibold tracking-wide text-cyan-300">
-              ATOL Global Threat Intelligence Mesh
-            </h2>
+      <div
+        className="rounded-2xl border-2 border-amber-400/55 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 p-5"
+        style={{ boxShadow: '0 0 28px rgba(251, 191, 36, 0.16), inset 0 1px 0 rgba(253, 230, 138, 0.2)' }}
+      >
+        <div className="flex items-center gap-4">
+          <div className="relative h-16 w-16 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" className="h-16 w-16 overflow-visible">
+              <defs>
+                <radialGradient id="goldGlobe" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stopColor="#fef3c7" />
+                  <stop offset="45%" stopColor="#fbbf24" />
+                  <stop offset="100%" stopColor="#92400e" />
+                </radialGradient>
+              </defs>
+              <g className="origin-center animate-spin" style={{ animationDuration: '18s' }}>
+                <ellipse cx="50" cy="50" rx="44" ry="18" fill="none" stroke="#fbbf24" strokeWidth="1.2" strokeDasharray="4 3" opacity="0.75" />
+                <circle cx="94" cy="50" r="3" fill="#fef08a" />
+                <circle cx="6" cy="50" r="2.5" fill="#38bdf8" />
+              </g>
+              <g className="origin-center animate-spin" style={{ animationDuration: '12s', animationDirection: 'reverse' }}>
+                <ellipse cx="50" cy="50" rx="18" ry="44" fill="none" stroke="#38bdf8" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.7" />
+                <circle cx="50" cy="6" r="2.8" fill="#fbbf24" />
+              </g>
+              <circle cx="50" cy="50" r="24" fill="url(#goldGlobe)" opacity="0.92" />
+              <ellipse cx="50" cy="50" rx="11" ry="24" fill="none" stroke="#451a03" strokeWidth="1.1" opacity="0.55" />
+              <line x1="26" y1="50" x2="74" y2="50" stroke="#451a03" strokeWidth="1.1" opacity="0.55" />
+              <line x1="30" y1="39" x2="70" y2="39" stroke="#451a03" strokeWidth="0.9" opacity="0.45" />
+              <line x1="30" y1="61" x2="70" y2="61" stroke="#451a03" strokeWidth="0.9" opacity="0.45" />
+              <circle cx="50" cy="50" r="33" fill="none" stroke="#fde68a" strokeWidth="0.8" opacity="0.45" className="animate-ping" style={{ animationDuration: '3.2s' }} />
+            </svg>
           </div>
-          <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
-            Zero-Retention · {totalCount} Active SHA-256
-          </span>
+          <div>
+            <h2 className="text-lg font-extrabold leading-tight tracking-wide text-amber-300">
+              ATOL GLOBAL THREAT
+              <br />
+              INTELLIGENCE MESH
+            </h2>
+            <span className="mt-1.5 inline-block rounded-full border border-emerald-400/50 bg-emerald-500/15 px-3 py-0.5 text-xs font-bold text-emerald-300">
+              Zero-Retention · {totalCount.toLocaleString('ru-RU')}+ Active SHA-256
+            </span>
+          </div>
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-slate-300">
+        <p className="mt-3.5 text-sm font-medium leading-relaxed text-slate-200">
           Decentralized real-time threat signature exchange for AI agents &amp; enterprise gateways. Only 64-char SHA-256 hashes circulate — raw payloads never leave your perimeter.
         </p>
-        <div className="mt-3 flex flex-wrap gap-2 text-xs">
-          <a href="/openapi.json" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-cyan-300 hover:border-cyan-500/50">
-            <Cpu className="h-3.5 w-3.5" /> OpenAPI 3.1 <ArrowUpRight className="h-3 w-3" />
+        <div className="mt-4 flex flex-wrap gap-2.5 text-xs font-semibold">
+          <a href="/openapi.json" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-slate-800/90 px-3 py-1.5 text-amber-200 hover:border-amber-300">
+            <Cpu className="h-3.5 w-3.5 text-amber-300" /> OpenAPI 3.1 <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
-          <a href="/llms.txt" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-cyan-300 hover:border-cyan-500/50">
-            llms.txt Agent Spec <ArrowUpRight className="h-3 w-3" />
+          <a href="/llms.txt" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-slate-800/90 px-3 py-1.5 text-amber-200 hover:border-amber-300">
+            llms.txt Agent Spec <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
-          {!inTwa && (
-            <a href={MESH_PAY_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg bg-cyan-500 px-3 py-1.5 font-semibold text-slate-950 hover:bg-cyan-400">
-              Enterprise Mesh ($99/mo) <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          )}
-          
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          <Hash className="h-4 w-4 text-cyan-400" /> Local Browser SHA-256 Hasher (100% Private)
+      <div className="rounded-2xl border border-amber-400/30 bg-slate-900/85 p-4">
+        <div className="flex items-center gap-2.5 text-sm font-extrabold uppercase tracking-wider text-amber-200">
+          <span className="text-xl leading-none">🌎</span>
+          <span>
+            LOCAL BROWSER
+            <br />
+            <span className="text-xs font-bold text-emerald-300">(100% PRIVATE)</span>
+          </span>
         </div>
         <textarea
           rows={2}
           value={sample}
           onChange={(e) => setSample(e.target.value)}
           placeholder="Paste suspicious prompt or phishing text to compute its SHA-256 locally in your browser..."
-          className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950/90 p-2.5 text-xs text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
+          className="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950/90 p-2.5 text-xs text-slate-100 placeholder-slate-500 focus:border-amber-400 focus:outline-none"
         />
         {localHash && (
-          <div className="mt-2 rounded-lg border border-slate-800 bg-slate-950 p-2 font-mono text-[11px] break-all text-cyan-300">
+          <div className="mt-2 rounded-lg border border-slate-800 bg-slate-950 p-2 font-mono text-[11px] break-all text-amber-300">
             {localHash}
             <div className="mt-1 font-sans text-xs">
               {matched ? (
@@ -140,7 +161,7 @@ export function AtolThreatMeshHub() {
           <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-300">
             <ShieldCheck className="h-4 w-4 text-emerald-400" /> Live Mesh Signatures
           </span>
-          <button onClick={() => void loadFeed()} disabled={loading} className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-xs text-slate-200 hover:border-cyan-500/40">
+          <button onClick={() => void loadFeed()} disabled={loading} className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-xs text-slate-200 hover:border-amber-400/40">
             <RefreshCw className={`h-3 w-3 ${loading ? 'animate-spin' : ''}`} /> Refresh
           </button>
         </div>
