@@ -2284,7 +2284,8 @@ if (revokedMsg) {
               color: isActive === false ? '#fda4af' : '#34d399',
               textShadow: isActive === false ? '0 1px 0 #881337, 0 3px 8px rgba(244, 63, 94, 0.4)' : '0 1px 0 #064e3b, 0 2px 0 #022c22, 0 4px 10px rgba(16, 185, 129, 0.4)'
             }}>
-              {summary.isLoading ? t.checking : isActive ? t.active : isActive === false ? t.degraded : t.unknown}
+              {summary.isLoading ? t.checking : isActive ? 'ECOSYSTEM ATOL ACTIVE' : isActive === false ? t.degraded : t.unknown}
+              
             </span>
           </div>
           <button
@@ -2413,10 +2414,11 @@ if (revokedMsg) {
                     boxShadow: 'inset 0 1px 0 rgba(186, 230, 253, 0.25), 0 4px 0 #082f49, 0 6px 14px rgba(14, 165, 233, 0.28)'
                   }}
                 >
-                  <Cpu size={14} />
-                  <span style={{ color: '#e0f2fe', fontWeight: 800 }}>Gemini</span>
-                  <ArrowUpRight size={13} />
+                  <Globe size={14} color="#fde68a" />
+                  <span style={{ color: '#fef3c7', fontWeight: 800, fontSize: '11px', letterSpacing: '0.02em' }}>ALL GLOBAL AI &amp; LLMs</span>
                 </div>
+              
+              
                 {!isTwa && (
                 <button
                   type="button"
@@ -2446,15 +2448,58 @@ if (revokedMsg) {
               </div>
             
 
-          <details
+              <details
                 style={{
                   marginTop: 12,
+                  marginBottom: 10,
+                  padding: '12px 14px',
+                  borderRadius: 14,
+                  border: '1.5px solid rgba(251, 191, 36, 0.65)',
+                  background: 'linear-gradient(135deg, rgba(251, 191, 36, 0.20), rgba(15, 23, 42, 0.92))',
+                  boxShadow: '0 4px 20px rgba(245, 158, 11, 0.18)',
+                }}
+              >
+                <summary
+                  style={{
+                    cursor: 'pointer',
+                    fontSize: 13,
+                    fontWeight: 900,
+                    color: '#fde68a',
+                    userSelect: 'none',
+                    letterSpacing: '0.02em',
+                    textAlign: 'center',
+                    paddingRight: 16,
+                  }}
+                >
+                  <div>🌐 ATOL THREAT MESH GLOBAL · Instructions</div>
+                  <div style={{ fontSize: 11, fontWeight: 500, color: '#fef3c7', opacity: 0.92, marginTop: 2 }}>
+                    4-in-1 Enterprise Security Hub &amp; Zero-Retention SHA-256 Mesh
+                  </div>
+                </summary>
+                <div style={{ marginTop: 10, fontSize: 12.5, lineHeight: 1.55, color: '#e2e8f0' }}>
+                  <div style={{ fontWeight: 700, marginBottom: 4, color: '#fde68a' }}>
+                    Unified B2B Threat Intelligence &amp; 4-in-1 Protection Suite
+                  </div>
+                  <div style={{ marginBottom: 8, color: '#cbd5e1' }}>
+                    ATOL THREAT MESH GLOBAL unites real-time SHA-256 threat intelligence with all 4 ECOSYSTEM ATOL defense engines in one zero-retention command center.
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4, color: '#cbd5e1' }}>
+                    <div>1. Inspect live global SHA-256 signatures or verify suspicious text locally in your browser (100% private).</div>
+                    <div>2. Switch between ATOL SHIELD, Scam &amp; Link Guard, Doc Scanner, and Code Fixer below for instant deep inspection.</div>
+                    <div>3. Connect enterprise gateways and AI agents via OpenAPI 3.1 or llms.txt with sub-3-second response times.</div>
+                  </div>
+                </div>
+              </details>
+
+              <details
+                style={{
+                  marginTop: 10,
                   marginBottom: 14,
                   padding: '11px 14px',
                   borderRadius: 14,
-                  border: '1px solid rgba(251, 191, 36, 0.55)',
-                  background: 'linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(245, 158, 11, 0.08))',
-                  boxShadow: '0 4px 18px rgba(245, 158, 11, 0.15)',
+                  border: '1px solid rgba(251, 191, 36, 0.45)',
+                  background: 'linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(245, 158, 11, 0.06))',
+                  boxShadow: '0 4px 18px rgba(245, 158, 11, 0.12)',
                 }}
               >
                 <summary
@@ -2467,13 +2512,14 @@ if (revokedMsg) {
                     letterSpacing: '0.01em',
                     textAlign: 'center',
                     paddingRight: 16,
-                    
                   }}
                 >
-                <div>✦ {activeGuide.toggle}</div>
-                <div style={{ fontSize: 11, fontWeight: 500, color: '#fde68a', opacity: 0.9, marginTop: 2 }}>{activeGuideSubtitle}</div>
-
+                  <div>🛡️ ATOL SHIELD · Functional</div>
+                  <div style={{ fontSize: 11, fontWeight: 500, color: '#fde68a', opacity: 0.9, marginTop: 2 }}>
+                    {activeGuideSubtitle}
+                  </div>
                 </summary>
+
                 <div style={{ marginTop: 10, fontSize: 12.5, lineHeight: 1.5, color: '#e2e8f0' }}>
                   <div style={{ fontWeight: 700, marginBottom: 4, color: '#f8fafc' }}>
                     {activeGuide.title}
