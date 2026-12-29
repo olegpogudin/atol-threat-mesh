@@ -16,6 +16,8 @@ import {
   Activity,
   AlertTriangle,
   ArrowUpRight,
+  Globe,
+  
   Check,
     Clock,
   Clock3,
