@@ -3377,7 +3377,8 @@ if (revokedMsg) {
         )}
 
         <footer className="footer-note">
-          <span>AI FIREWALL <span style={{ color: '#34433e' }}>—</span> {t.footer}</span>            <div style={{ display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap', marginTop: 8, fontSize: 11 }}>
+          <span>ATOL THREAT MESH GLOBAL <span style={{ color: '#fbbf24' }}>—</span> B2B THREAT INTELLIGENCE &amp; 4-IN-1 SECURITY SUITE</span>
+          
               {(isTwa ? (['terms', 'privacy'] as const) : (['terms', 'privacy', 'refund'] as const)).map((doc) => (
                 <button
                   key={doc}
@@ -3398,7 +3399,8 @@ if (revokedMsg) {
             )}
           
               <div style={{ marginTop: 12, paddingBottom: 56, textAlign: 'center', fontSize: 11, color: '#94a3b8', letterSpacing: '0.04em', lineHeight: 1.6 }}>
-          <div>© 2026 Oleh Pohudin (ATOL by ATLAS+OLEG)</div>
+          <div>© 2026 Oleh Pohudin · ECOSYSTEM ATOL</div>
+                
           <div style={{ color: '#64748b' }}>All rights reserved</div>
         </div>
 
