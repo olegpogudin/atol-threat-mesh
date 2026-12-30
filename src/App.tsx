@@ -1517,6 +1517,8 @@ function Home() {
     if (k.startsWith('sg_')) return { code: 'SG ONLY (WRONG APP)', color: '#fb7185', bg: 'rgba(244,63,94,0.16)', border: 'rgba(244,63,94,0.5)' };
     if (k.startsWith('cf_')) return { code: 'CF ONLY (WRONG APP)', color: '#fb7185', bg: 'rgba(244,63,94,0.16)', border: 'rgba(244,63,94,0.5)' };
     if (k.startsWith('atol_lite_') || k.startsWith('atol_pro_')) return { code: 'SHIELD ONLY (WRONG APP)', color: '#fb7185', bg: 'rgba(244,63,94,0.16)', border: 'rgba(244,63,94,0.5)' };
+    if (k.startsWith('atol_shield_ent_')) return { code: 'SHIELD DEMO (15/DAY)', color: '#fbbf24', bg: 'rgba(251,191,36,0.16)', border: 'rgba(251,191,36,0.5)' };
+    
     if (k.startsWith('atol_ent_')) return { code: 'ENTERPRISE', color: '#c084fc', bg: 'rgba(192,132,252,0.14)', border: 'rgba(192,132,252,0.45)' };
     if (k.startsWith('atol_biz_')) return { code: 'BUSINESS', color: '#38bdf8', bg: 'rgba(56,189,248,0.14)', border: 'rgba(56,189,248,0.45)' };
     if (k.startsWith('atol_team_')) return { code: 'TEAM', color: '#4ade80', bg: 'rgba(74,222,128,0.14)', border: 'rgba(74,222,128,0.45)' };
@@ -3866,10 +3868,10 @@ function PlansModal() {
     const tiersByTab: Record<'all' | 'ds' | 'sg' | 'cf', Array<{ name: string; price: string; desc: string; url: string }>> = {
     all: [
       { name: 'Sandbox Free', price: '$0 / mo', desc: '5 checks/day · Local browser SHA-256 check & live preview feed', url: '' },
-      { name: 'Team 5-in-1', price: '$109 / mo', desc: '50,000 checks/mo (max 2,500/day) · All 5 ATOL engines + API key', url: payBase + '0KEAjSG-ajxEIGcgYykZ7w' },
-      
-      { name: 'Business 5-in-1', price: '$149 / mo', desc: '150,000 checks/mo (max 7,500/day) · Real-time SHA-256 Mesh + 5-in-1 suite', url: payBase + 'VY9sVif65An_iFCd94RWgw' },
-      { name: 'Enterprise Global Mesh', price: '$299 / mo', desc: '500,000+ checks/mo · Unlimited live SHA-256 feed (1,518+) & High-RPS SLA', url: payBase + 'wyCMpaEbZHmI6D6zuCLfxA' }
+      { name: 'Team 5-in-1', price: '$109 / mo', desc: '50,000 checks/mo (max 2,500/day) · Threat Mesh + ATOL Shield Pro + Doc Scanner, Scam Guard & Code Fixer Personal', url: payBase + '0KEAjSG-ajxEIGcgYykZ7w' },
+      { name: 'Business 5-in-1', price: '$149 / mo', desc: '150,000 checks/mo (max 7,500/day) · Full Mesh + ATOL Shield Max + Family/Studio access to all 3 apps', url: payBase + 'VY9sVif65An_iFCd94RWgw' },
+      { name: 'Enterprise Global Mesh', price: '$299 / mo', desc: '500,000+ checks/mo · Unlimited live SHA-256 feed, High-RPS SLA & Max Ecosystem Suite', url: payBase + 'wyCMpaEbZHmI6D6zuCLfxA' }
+
     ],
 
         ds: [
