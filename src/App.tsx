@@ -1515,9 +1515,12 @@ function Home() {
     if (!k) return { code: 'FREE', color: '#fde047', bg: 'rgba(250,204,21,0.12)', border: 'rgba(250,204,21,0.4)' };
     if (k.startsWith('ds_')) return { code: 'DS ONLY (WRONG APP)', color: '#fb7185', bg: 'rgba(244,63,94,0.16)', border: 'rgba(244,63,94,0.5)' };
     if (k.startsWith('sg_')) return { code: 'SG ONLY (WRONG APP)', color: '#fb7185', bg: 'rgba(244,63,94,0.16)', border: 'rgba(244,63,94,0.5)' };
+    if (k.startsWith('cf_')) return { code: 'CF ONLY (WRONG APP)', color: '#fb7185', bg: 'rgba(244,63,94,0.16)', border: 'rgba(244,63,94,0.5)' };
+    if (k.startsWith('atol_lite_') || k.startsWith('atol_pro_')) return { code: 'SHIELD ONLY (WRONG APP)', color: '#fb7185', bg: 'rgba(244,63,94,0.16)', border: 'rgba(244,63,94,0.5)' };
     if (k.startsWith('atol_ent_')) return { code: 'ENTERPRISE', color: '#c084fc', bg: 'rgba(192,132,252,0.14)', border: 'rgba(192,132,252,0.45)' };
-    if (k.startsWith('atol_pro_')) return { code: 'PRO', color: '#38bdf8', bg: 'rgba(56,189,248,0.14)', border: 'rgba(56,189,248,0.45)' };
-    if (k.startsWith('atol_lite_')) return { code: 'LITE', color: '#4ade80', bg: 'rgba(74,222,128,0.14)', border: 'rgba(74,222,128,0.45)' };
+    if (k.startsWith('atol_biz_')) return { code: 'BUSINESS', color: '#38bdf8', bg: 'rgba(56,189,248,0.14)', border: 'rgba(56,189,248,0.45)' };
+    if (k.startsWith('atol_team_')) return { code: 'TEAM', color: '#4ade80', bg: 'rgba(74,222,128,0.14)', border: 'rgba(74,222,128,0.45)' };
+
     return { code: 'ADMIN / UNLIMITED', color: '#f472b6', bg: 'rgba(244,114,182,0.16)', border: 'rgba(244,114,182,0.5)' };
   })();
   
