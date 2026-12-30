@@ -3557,7 +3557,7 @@ if (revokedMsg) {
             <div style={{ display: 'grid', gap: '10px', marginBottom: '14px' }}>
               {(guideTab === 'all' ? [
                 { name: '1. Sandbox Free', price: '$0 / mo', badge: 'Free tier', text: '5 checks/day · Local browser SHA-256 check (100% private) & live global threat preview.' },
-                { name: '2. Team 5-in-1', price: '$99 / mo', badge: 'Teams', text: '50,000 checks/mo (max 2,500/day) · Unified API key for all 5 ATOL security engines.' },
+                { name: '2. Team 5-in-1', price: '$109 / mo', badge: 'Teams', text: '50,000 checks/mo (max 2,500/day) · Unified API key for all 5 ATOL security engines.' },
                 { name: '3. Business 5-in-1', price: '$149 / mo', badge: 'Most popular B2B', text: '150,000 checks/mo (max 7,500/day) · Real-time SHA-256 Threat Mesh + full 5-in-1 suite.' },
                 { name: '4. Enterprise Global Mesh', price: '$299 / mo', badge: 'Enterprise SLA', text: '500,000+ checks/mo · Unlimited live SHA-256 signature feed (1,518+), OpenAPI 3.1 / MCP & priority SLA.' }
               ] : guideTab === 'ds' ? [
@@ -3863,7 +3863,7 @@ function PlansModal() {
     const tiersByTab: Record<'all' | 'ds' | 'sg' | 'cf', Array<{ name: string; price: string; desc: string; url: string }>> = {
     all: [
       { name: 'Sandbox Free', price: '$0 / mo', desc: '5 checks/day · Local browser SHA-256 check & live preview feed', url: '' },
-      { name: 'Team 5-in-1', price: '$99 / mo', desc: '50,000 checks/mo (max 2,500/day) · All 5 ATOL engines + API key', url: payBase + 'ZJ68I1' + String.fromCharCode(79) + 'KNJv12b' + String.fromCharCode(79) + 'Mz1l7LQ' },
+      { name: 'Team 5-in-1', price: '$109 / mo', desc: '50,000 checks/mo (max 2,500/day) · All 5 ATOL engines + API key', url: payBase + 'ZJ68I1' + String.fromCharCode(79) + 'KNJv12b' + String.fromCharCode(79) + 'Mz1l7LQ' },
       { name: 'Business 5-in-1', price: '$149 / mo', desc: '150,000 checks/mo (max 7,500/day) · Real-time SHA-256 Mesh + 5-in-1 suite', url: payBase + 'VY9sVif65An_iFCd94RWgw' },
       { name: 'Enterprise Global Mesh', price: '$299 / mo', desc: '500,000+ checks/mo · Unlimited live SHA-256 feed (1,518+) & High-RPS SLA', url: payBase + 'wyCMpaEbZHmI6D6zuCLfxA' }
     ],
