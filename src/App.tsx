@@ -2138,14 +2138,14 @@ if (revokedMsg) {
                   <div className="atol-ticker-track" style={{ display: 'inline-block', whiteSpace: 'nowrap', fontSize: 12, color: '#fef3c7', fontWeight: 500 }}>
                     <span>
                       ⚡ AI Prompt Injection attacks surge +340% across enterprise LLM agents — mitigated in &lt;3s by ATOL SHIELD &amp; ATOL THREAT MESH GLOBAL &nbsp;&bull;&nbsp;
-                      🛡️ Real-time SHA-256 Threat Feed surpasses 1,518+ verified attack signatures in Neon PostgreSQL &nbsp;&bull;&nbsp;
+                      🛡️ Real-time SHA-256 Threat Feed surpasses 1,814+ verified attack signatures in Neon PostgreSQL &nbsp;&bull;&nbsp;
                       🔍 Deepfake phishing &amp; malicious QR links rise in Q4 — pre-screened via ATOL Scam &amp; Link Guard &nbsp;&bull;&nbsp;
                       📄 Hidden auto-renewal traps in AI-generated SaaS contracts exposed in Zero-Retention RAM by ATOL DOC SCANNER &nbsp;&bull;&nbsp;
                       💻 Hardcoded API secrets in LLM-assisted commits prevented by ATOL Code Fixer &nbsp;&bull;&nbsp;
                     </span>
                     <span>
                       ⚡ AI Prompt Injection attacks surge +340% across enterprise LLM agents — mitigated in &lt;3s by ATOL SHIELD &amp; ATOL THREAT MESH GLOBAL &nbsp;&bull;&nbsp;
-                      🛡️ Real-time SHA-256 Threat Feed surpasses 1,518+ verified attack signatures in Neon PostgreSQL &nbsp;&bull;&nbsp;
+                      🛡️ Real-time SHA-256 Threat Feed surpasses 1,814+ verified attack signatures in Neon PostgreSQL &nbsp;&bull;&nbsp;
                       🔍 Deepfake phishing &amp; malicious QR links rise in Q4 — pre-screened via ATOL Scam &amp; Link Guard &nbsp;&bull;&nbsp;
                       📄 Hidden auto-renewal traps in AI-generated SaaS contracts exposed in Zero-Retention RAM by ATOL DOC SCANNER &nbsp;&bull;&nbsp;
                       💻 Hardcoded API secrets in LLM-assisted commits prevented by ATOL Code Fixer &nbsp;&bull;&nbsp;
@@ -2778,7 +2778,7 @@ if (revokedMsg) {
       color: '#7dd3fc', fontWeight: 800, fontSize: 12.5, cursor: 'pointer'
     }}
   >
-    {lang === 'uk' ? '💳 Тарифи Scam Guard ($2.99 / $5.99) →' : '💳 Scam Guard Plans ($2.99 / $5.99) →'}
+    {lang === 'uk' ? '💳 Тарифи Scam Guard ($2.49 / $4.99) →' : '💳 Scam Guard Plans ($2.49 / $4.99) →'}
   </button>
 )}
                       
@@ -3257,7 +3257,7 @@ if (revokedMsg) {
                                         {result.reply && (
                     <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 10 }}>
                           <button type="button" onClick={() => void navigator.clipboard?.writeText(result.reply || '')} style={{ padding: '4px 9px', borderRadius: 7, background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#cbd5e1', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>📋 Copy</button>
-                          <button type="button" onClick={() => { const b = new Blob([result.reply || ''], { type: 'text/plain;charset=utf-8' }); const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.download = `atol-shield-${result.request_id || 'report'}.txt`; a.click(); URL.revokeObjectURL(u); }} style={{ padding: '4px 9px', borderRadius: 7, background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(56,189,248,0.35)', color: '#7dd3fc', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>⬇️ Download</button>
+                          <button type="button" onClick={() => { const b = new Blob([result.reply || ''], { type: 'text/plain;charset=utf-8' }); const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.download = `atol-shield-${result.request_id || 'report'}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);}} style={{ padding: '4px 9px', borderRadius: 7, background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(56,189,248,0.35)', color: '#7dd3fc', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>⬇️ Download</button>
                           <button type="button" onClick={() => { if (navigator.share) { void navigator.share({ title: 'ATOL SHIELD Report', text: result.reply || '' }).catch(() => {}); } else { void navigator.clipboard?.writeText(result.reply || ''); } }} style={{ padding: '4px 9px', borderRadius: 7, background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(45,212,191,0.35)', color: '#5eead4', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>📤 Share</button>
                         </div>
                       )}
@@ -3564,15 +3564,15 @@ if (revokedMsg) {
                 { name: '1. Sandbox Free', price: '$0 / mo', badge: 'Free tier', text: '5 checks/day · Local browser SHA-256 check (100% private) & live global threat preview.' },
                 { name: '2. Team 5-in-1', price: '$109 / mo', badge: 'Teams', text: '50,000 checks/mo (max 2,500/day) · Unified API key for all 5 ATOL security engines.' },
                 { name: '3. Business 5-in-1', price: '$149 / mo', badge: 'Most popular B2B', text: '150,000 checks/mo (max 7,500/day) · Real-time SHA-256 Threat Mesh + full 5-in-1 suite.' },
-                { name: '4. Enterprise Global Mesh', price: '$299 / mo', badge: 'Enterprise SLA', text: '500,000+ checks/mo · Unlimited live SHA-256 signature feed (1,518+), OpenAPI 3.1 / MCP & priority SLA.' }
+                { name: '4. Enterprise Global Mesh', price: '$299 / mo', badge: 'Enterprise SLA', text: '500,000+ checks/mo · Unlimited live SHA-256 signature feed (1,814+), OpenAPI 3.1 / MCP & priority SLA.' }
               ] : guideTab === 'ds' ? [
                 { name: '1. Doc Scanner Free', price: '$0 / mo', badge: 'Free tier', text: '3 document scans/day · Zero-Retention RAM audit & automatic PII masking.' },
                 { name: '2. Doc Scanner Personal', price: '$2.99 / mo', badge: 'Individual', text: '500 scans/month · Personal API key (ds_...) for ATOL DOC SCANNER (2-3 devices).' },
                 { name: '3. Doc Scanner Family', price: '$5.99 / mo', badge: 'Best value', text: '2,000 scans/month · Family API key (ds_fam_...) for ATOL DOC SCANNER.' }
               ] : guideTab === 'sg' ? [
                 { name: '1. Scam Guard Free', price: '$0 / mo', badge: 'Free tier', text: '5 link, SMS & job scam checks/day included.' },
-                { name: '2. Scam Guard Personal', price: '$2.99 / mo', badge: 'Individual', text: '500 checks/month · Personal API key (sg_...) for ATOL Scam & Link Guard.' },
-                { name: '3. Scam Guard Family', price: '$5.99 / mo', badge: 'Best value', text: '2,000 checks/month · Family API key (sg_fam_...) for ATOL Scam & Link Guard.' }
+                { name: '2. Scam Guard Personal', price: '$2.49 / mo', badge: 'Individual', text: '500 checks/month · Personal API key (sg_...) for ATOL Scam & Link Guard.' },
+                { name: '3. Scam Guard Family', price: '$4.99 / mo', badge: 'Best value', text: '2,000 checks/month · Family API key (sg_fam_...) for ATOL Scam & Link Guard.' }
               ] : [
                 { name: '1. Code Fixer Free', price: '$0 / mo', badge: 'Free tier', text: '5 AI security & code repairs/24h (up to 5,000 chars) included.' },
                 { name: '2. Code Fixer PRO', price: '$9.99 / mo', badge: 'Developers', text: '150 repairs/month (up to 20,000 chars) · Personal API key (cf_pro_...) for ATOL Code Fixer.' },
@@ -3881,8 +3881,9 @@ function PlansModal() {
         ],
         sg: [
             { name: 'Scam Guard Free', price: '$0 / mo', desc: '5 link & message checks/day · Phishing & job scam detector', url: '' },
-            { name: 'Scam Guard Personal', price: '$2.99 / mo', desc: '500 checks/mo · Personal key (sg_...) for Scam & Link Guard', url: payBase + 'aDgb-xafLLZwz9uIrMjAMA' },
-            { name: 'Scam Guard Family', price: '$5.99 / mo', desc: '2,000 checks/mo · Family key (sg_fam_...) for Scam & Link Guard', url: payBase + 'J' + String.fromCharCode(48) + 'LQrI' + String.fromCharCode(48) + 'QkRUN2u-XtAesnQ' }
+            { name: 'Scam Guard Personal', price: '$2.49 / mo', desc: '500 checks/mo · Personal key (sg_...) for Scam & Link Guard', url: payBase + 'YHu6Xv_SEAkdV6JUYBWskQ' },
+            { name: 'Scam Guard Family', price: '$4.99 / mo', desc: '2,000 checks/mo · Family key (sg_fam_...) for Scam & Link Guard', url: payBase + 'Kb6ae1k' + String.fromCharCode(79) + 'Sg5vGLMwIQuT_A' }
+
         ],
         cf: [
             { name: 'Code Fixer Free', price: '$0 / mo', desc: '5 AI security & code repairs/24h (up to 5,000 chars)', url: '' },
