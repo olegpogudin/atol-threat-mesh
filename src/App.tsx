@@ -1523,8 +1523,9 @@ function Home() {
     if (k.startsWith('atol_biz_')) return { code: 'BUSINESS', color: '#38bdf8', bg: 'rgba(56,189,248,0.14)', border: 'rgba(56,189,248,0.45)' };
     if (k.startsWith('atol_team_')) return { code: 'TEAM', color: '#4ade80', bg: 'rgba(74,222,128,0.14)', border: 'rgba(74,222,128,0.45)' };
 
-    return { code: 'ADMIN / UNLIMITED', color: '#f472b6', bg: 'rgba(244,114,182,0.16)', border: 'rgba(244,114,182,0.5)' };
-  })();
+    return { code: 'CUSTOM / UNVERIFIED', color: '#94a3b8', bg: 'rgba(148,163,184,0.14)', border: 'rgba(148,163,184,0.4)' };
+   })();
+   
   
 
   const uxExtraMap: Record<string, {
