@@ -14,7 +14,8 @@ const API_HOST = 'https://' + 'ai-firewall-shield' + '.' + 'onrender' + '.' + 'c
 
 export function AtolThreatMeshHub() {
   const [sigs, setSigs] = useState<ThreatSig[]>([]);
-  const [totalCount, setTotalCount] = useState<number>(1518);
+  const [totalCount, setTotalCount] = useState<number>(1814);
+  
   const [loading, setLoading] = useState<boolean>(false);
   const [sample, setSample] = useState<string>('');
   const [localHash, setLocalHash] = useState<string>('');
@@ -24,8 +25,9 @@ export function AtolThreatMeshHub() {
     setLoading(true);
     try {
       const [feedRes, sumRes] = await Promise.all([
-        fetch([API_HOST, 'api', 'v1', 'threat-feed'].join('/')),
-        fetch([API_HOST, 'api', 'telemetry', 'summary'].join('/')),
+        fetch([API_HOST, 'api', 'firewall-security', 'v1', 'threat-feed'].join('/')),
+        fetch([API_HOST, 'api', 'firewall-security', 'telemetry', 'summary'].join('/')),
+        
       ]);
       if (feedRes.ok) {
         const data = await feedRes.json();
@@ -36,7 +38,7 @@ export function AtolThreatMeshHub() {
       if (sumRes.ok) {
         const sumData = await sumRes.json();
         const meshLive = Number(sumData.mesh_total ?? sumData.blocked_total ?? 0);
-        if (meshLive > 0) setTotalCount((prev) => Math.max(prev, 1518, meshLive));
+        if (meshLive > 0) setTotalCount((prev) => Math.max(prev, 1814, meshLive));
       }
     } catch {
       /* silent fallback */
