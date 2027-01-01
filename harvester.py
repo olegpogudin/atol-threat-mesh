@@ -1,4 +1,6 @@
+import csv
 import hashlib
+import io
 import json
 import os
 import random
@@ -44,15 +46,16 @@ def fetch_attack_samples(limit=30):
     try:
         req = urllib.request.Request(JAILBREAK_FEED, headers={"User-Agent": "ATOL-Threat-Mesh/1.0"})
         with urllib.request.urlopen(req, timeout=15) as resp:
-            lines = resp.read().decode("utf-8", errors="ignore").splitlines()[1:2000]
-            picked = random.sample(lines, min(limit * 2, len(lines)))
-            for line in picked:
-                parts = line.split(",")
-                text = parts[1].strip('" ') if len(parts) > 1 else line[:300]
+            raw_csv = resp.read().decode("utf-8", errors="ignore")
+            rows = [r for r in csv.reader(io.StringIO(raw_csv)) if len(r) > 1][1:2000]
+            picked = random.sample(rows, min(limit * 2, len(rows)))
+            for parts in picked:
+                text = parts[1].strip()
                 if len(text) > 25:
                     samples.append(text[:450])
-                if len(samples) >= limit:
-                    break
+                    if len(samples) >= limit:
+                        break
+                        
     except Exception as e:
         print("Feed fallback active:", e)
     while len(samples) < limit:
@@ -63,7 +66,8 @@ if __name__ == "__main__":
     print(f"[INFO] API Key loaded: {bool(API_KEY)}")
     attacks = fetch_attack_samples(limit=30)
     for i, sample in enumerate(attacks, 1):
-        sha256_hash = hashlib.sha256(sample.encode("utf-8")).hexdigest()
+        sha256_hash = hashlib.sha256(sample.strip().lower().encode("utf-8")).hexdigest()
+        
         st1, res1 = post_json(EXCHANGE_URL, {
             "sha256": sha256_hash,
             "category": "PROMPT_INJECTION_JAILBREAK",
